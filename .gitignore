@@ -37,3 +37,7 @@ yarn-error.log*
 *.log
 logs/
 
+# Build & local caches
+*.egg-info/
+.asjp_nld_ldnd_cache_*.npz
+

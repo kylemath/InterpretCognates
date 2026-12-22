@@ -3,1309 +3,458 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InterpretCognates — Universal Conceptual Structure in Neural Translation: Probing NLLB-200's Multilingual Geometry</title>
-  <link rel="stylesheet" href="blog.css" />
+  <title>InterpretCognates — Compare Multilingual Conceptual Geometry Across Models</title>
+  <link rel="stylesheet" href="compare.css" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
-<article class="article">
 
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- HEADER                                                      -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <header class="article-header">
-    <div class="overline">InterpretCognates Interactive Research Companion</div>
-    <h1>Universal Conceptual Structure in Neural Translation: Probing NLLB-200's Multilingual Geometry</h1>
-    <p class="subtitle">
-      Do multilingual translation models organize meaning around a shared conceptual space, or do they primarily encode
-      language identity and surface form? Explore the 135-language, 101-concept encoder geometry of Meta's NLLB-200
-      interactively across all six studies of our companion paper.
-    </p>
-    <p class="meta">Kyle Mathewson &middot; University of Alberta (<code>kyle.mathewson@ualberta.ca</code>)</p>
-  </header>
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- COMPANION PAPER BANNER                                      -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <div class="companion-banner">
-    <strong>Synchronized Companion to the Manuscript (v2):</strong>
-    Every section, statistical badge, and interactive 3D/2D figure on this page follows the exact progression of our paper,
-    <em>&ldquo;Universal Conceptual Structure in Neural Translation: Probing NLLB-200's Multilingual Geometry.&rdquo;</em>
-    All 321 empirical statistics in the manuscript are deterministically generated from the same pre-computed JSON artifacts
-    (<code>docs/data/</code> &rarr; <code>paper/scripts/generate_stats.py</code> &rarr; <code>paper/output/stats.tex</code>)
-    that power the interactive visualizations below.
-    <div class="banner-links">
-      <a class="banner-btn" href="https://arxiv.org/abs/2603.02258" target="_blank" rel="noopener">📄 arXiv:2603.02258</a>
-      <a class="banner-btn" href="https://github.com/kylemath/InterpretCognates/blob/main/paper/main.pdf" target="_blank" rel="noopener">📥 Paper PDF (32 pp.)</a>
-      <a class="banner-btn" href="#master-summary-table">📊 Jump to Master Summary (Paper Table 1)</a>
-      <a class="banner-btn" href="#explorer">🔬 Interactive Concept Explorer</a>
-      <a class="banner-btn" href="https://github.com/kylemath/InterpretCognates" target="_blank" rel="noopener">💻 GitHub Code &amp; Data Pipeline</a>
+  <!-- Top Utility Bar -->
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <div class="brand">
+        <span>InterpretCognates</span>
+        <span class="brand-pill">v3 Multi-Model Compare</span>
+      </div>
+      <div class="nav-links">
+        <a href="#scorecard">Scorecard</a>
+        <a href="#study-1">Geometry &amp; Depth</a>
+        <a href="#study-2">Convergence</a>
+        <a href="#study-3">Confounds</a>
+        <a href="#study-4">Phylogeny</a>
+        <a href="#study-5">Colexification</a>
+        <a href="#study-6">Colors &amp; Offsets</a>
+        <a href="v2.html" title="Archive of the v2 single-model NLLB-200 companion">v2 Archive</a>
+        <a href="https://arxiv.org/abs/2603.02258" target="_blank" rel="noopener">arXiv</a>
+        <a href="https://github.com/kylemath/InterpretCognates" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- TABLE OF CONTENTS (1-TO-1 WITH PAPER)                       -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <nav class="toc">
-    <h2>Contents (Synchronized with Manuscript Sections &amp; Figures)</h2>
-    <ol>
-      <li><a href="#introduction">Introduction &amp; Theoretical Background <span class="paper-badge">Paper &sect;1&ndash;&sect;2</span></a></li>
-      <li><a href="#model-method">Materials, Methods &amp; Single-Concept Manifold (&ldquo;water&rdquo;) <span class="paper-badge">Paper &sect;3 &middot; Fig. 1</span></a></li>
-      <li><a href="#results">Empirical Results &amp; Interactive Visualizations <span class="paper-badge">Paper &sect;4 &middot; Table 1</span></a>
-        <ol style="margin-top:6px;font-size:0.9em">
-          <li><a href="#sec-results-csm">3.1 Additive Language-Shift Geometry &amp; Layer-Wise Emergence <span class="paper-badge">Paper &sect;4.1 &middot; Exps 1a&ndash;1c &middot; Figs. 2&ndash;4</span></a></li>
-          <li><a href="#sec-results-hierarchy">3.2 Swadesh Convergence Hierarchy, Isotropy &amp; Carrier Baseline <span class="paper-badge">Paper &sect;4.2 &middot; Exps 2a&ndash;2c &middot; Figs. 5&ndash;8</span></a></li>
-          <li><a href="#sec-results-confounds">3.3 Surface-Form Confounds &amp; Zipfian Subword Compactness <span class="paper-badge">Paper &sect;4.3 &middot; Exps 3a&ndash;3b &middot; Figs. 9&ndash;10</span></a></li>
-          <li><a href="#sec-results-phylo">3.4 Genealogical Structure in Language-Pair Distances (ASJP NLD &amp; LDND) <span class="paper-badge">Paper &sect;4.4 &middot; Exps 4a&ndash;4b &middot; Figs. 11&ndash;12</span></a></li>
-          <li><a href="#sec-results-colex">3.5 Universal Colexification Structure (CLICS&sup3;) <span class="paper-badge">Paper &sect;4.5 &middot; Exp 5 &middot; Fig. 13</span></a></li>
-          <li><a href="#sec-results-domains">3.6 Domain-Level Geometry: Berlin &amp; Kay Colors &amp; Relational Offsets <span class="paper-badge">Paper &sect;4.6 &middot; Exps 6a&ndash;6b &middot; Figs. 14&ndash;16</span></a></li>
-        </ol>
-      </li>
-      <li><a href="#discussion">Discussion, Neurocognitive Parallels &amp; Conclusion <span class="paper-badge">Paper &sect;5&ndash;&sect;6</span></a></li>
-      <li><a href="#explorer">Interactive Concept Explorer <span class="paper-badge">Live Probe</span></a></li>
-    </ol>
   </nav>
 
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 1. INTRODUCTION & BACKGROUND (Paper §1–§2)                  -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="introduction">
-    <h2>1. Introduction &amp; Theoretical Background <span class="paper-badge">Paper &sect;1&ndash;&sect;2</span></h2>
-
-    <p>
-      Do neural machine translation models learn language-universal conceptual structure, or do they primarily organize
-      representations around language identity and surface-form similarity? This question sits at the intersection of
-      mechanistic interpretability in natural language processing and a classic debate in cognitive science over whether
-      multilingual speakers access a language-independent conceptual store or rely on language-specific lexical networks
-      (Kroll &amp; Stewart, 1994; Dijkstra &amp; van Heuven, 2002; Correia et al., 2014; Chen et al., 2025).
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-eyebrow">Cross-Architecture Mechanistic Interpretability</div>
+    <h1>Compare Multilingual Conceptual Geometry.</h1>
+    <p class="hero-sub">
+      Side-by-side geometric probing of <strong>135 languages</strong> and <strong>101 Swadesh concepts</strong>
+      across Seq2Seq translation encoders, bidirectional contrastive encoders, and frontier causal LLMs.
+      Switch models, toggle peak conceptual vs. final layers, and inspect every benchmark interactively.
     </p>
-
-    <p>
-      In NLP interpretability, Chang, Tu, and Bergen (2022) demonstrated that multilingual masked language model embeddings
-      can be partitioned into <em>language-sensitive axes</em> (high variance, low effective dimensionality) and
-      <em>language-neutral axes</em> (lower variance, higher effective dimensionality). In cognitive neuroscience,
-      multivariate fMRI decoding shows that while the core left-lateralized fronto-temporal language network processes
-      lexical and syntactic structure across native languages (Malik-Moraleda et al., 2022), the bilateral anterior temporal
-      lobe (ATL) acts as an amodal conceptual hub supporting cross-lingual semantic equivalence (Correia et al., 2014;
-      Lambon Ralph et al., 2017), and bilingual cortex exhibits two-level language tuning combining a global language-indicator
-      shift with semantic-cluster-specific tuning modulations (Chen et al., 2025).
-    </p>
-
-    <p>
-      We probe the 600-million-parameter distilled dense checkpoint of Meta's NLLB-200 translation model
-      (<code>facebook/nllb-200-distilled-600M</code>, 12 encoder layers, <em>d</em> = 1024; NLLB Team et al., 2022) across
-      <strong>135 typologically diverse languages</strong> and <strong>101 Swadesh core concepts</strong>, contrasting target words
-      embedded in a shared English carrier frame against decontextualized native bare-word inputs. Specifically, we test
-      whether NLLB-200's encoder space decomposes into a grand mean <strong>e&#772;</strong>, a shared conceptual manifold
-      <strong>&mu;&#770;</strong><sub><em>c</em></sub>, an additive language shift <strong>&ell;&#770;</strong>, and a structured
-      concept-by-language interaction residual <strong>&epsilon;&#770;</strong><sub><em>c,&ell;</em></sub> (Paper Equation 1):
-    </p>
-
-    <div class="callout">
-      <div class="callout-label">Paper Equation 1 &mdash; Two-Way Additive Representation Decomposition</div>
-      <p style="font-family:var(--serif);font-size:1.12rem;text-align:center;margin:6px 0">
-        <strong>e</strong><sub><em>c,&ell;</em></sub> &nbsp;=&nbsp; <strong>e&#772;</strong> &nbsp;+&nbsp;
-        <strong>&mu;&#770;</strong><sub><em>c</em></sub> &nbsp;+&nbsp; <strong>&ell;&#770;</strong> &nbsp;+&nbsp;
-        <strong>&epsilon;&#770;</strong><sub><em>c,&ell;</em></sub>
-        &emsp;<span style="font-size:0.9rem;color:var(--fg-dim)">(&Sigma;<sub><em>c</em></sub> <strong>&mu;&#770;</strong><sub><em>c</em></sub> = <strong>0</strong>, &nbsp;&Sigma;<sub><em>&ell;</em></sub> <strong>&ell;&#770;</strong> = <strong>0</strong>)</span>
-      </p>
+    <div class="hero-meta">
+      <span>Kyle E. Mathewson &middot; University of Alberta</span>
+      <span class="sep">|</span>
+      <span>135 Languages &middot; 19 Families &middot; 24 Scripts</span>
+      <span class="sep">|</span>
+      <span>ASJP v20 &middot; CLICS&sup3; &middot; Berlin &amp; Kay</span>
+      <span class="sep">|</span>
+      <span id="manifest-count-badge">Loading models…</span>
     </div>
-
-    <p>We organize our investigation into six progressive empirical studies that match Paper Section 4:</p>
-    <ol>
-      <li><strong>Additive Language-Shift Geometry &amp; Layer-Wise Emergence (&sect;3.1 / Paper &sect;4.1):</strong> Two-way variance partitioning, eigenvalue Participation Ratio (PR) dimensionality analysis, the Conceptual Store Metric (CSM) across bare-word, carrier-frame, and cross-script regimes, and layer-wise emergence across Encoder Layers 0&ndash;11.</li>
-      <li><strong>Swadesh Convergence Hierarchy, Isotropy &amp; Carrier Baseline (&sect;3.2 / Paper &sect;4.2):</strong> Cross-lingual convergence across eight semantic domains, ABTT isotropy hyperparameter sensitivity (<em>k</em> &isin; {0, 1, 3, 5, 10}), and carrier-frame vs. bare-word rank invariance.</li>
-      <li><strong>Surface-Form Confounds &amp; Zipfian Subword Compactness (&sect;3.3 / Paper &sect;4.3):</strong> Orthographic and phonological Levenshtein regressions across 92 Latin-script languages, disentangling modern international loanwords from POS-matched and strictly tangible concrete nouns, and isolating Zipfian subword tokenization compactness via ANCOVA.</li>
-      <li><strong>Genealogical Structure in Language-Pair Distances (&sect;3.4 / Paper &sect;4.4):</strong> Stratified Mantel tests against ASJP v20 phonetic distances (both standard NLD and J&auml;ger's 2018 off-diagonal normalized LDND), within-subfamily block permutations, cross-script subfamily tests, and Revised Hierarchical Model (RHM) training-resource asymmetry.</li>
-      <li><strong>Universal Colexification Structure (&sect;3.5 / Paper &sect;4.5):</strong> Evaluating all 5,050 Swadesh concept pairs against CLICS&sup3; cross-family colexification frequency, separating single-family accidental homophony from recurrent cross-family polysemy across string-distinct, cognate-excluded, and within-category controls.</li>
-      <li><strong>Domain-Level Geometry: Berlin &amp; Kay Color Hierarchy &amp; Relational Offsets (&sect;3.6 / Paper &sect;4.6):</strong> Recovering the Berlin &amp; Kay (1969) evolutionary color hierarchy on PC1 across layers and regimes, and testing second-order relational offset vectors using distance-controlled residuals and doubly-centered perturbation coupling cos(<strong>&epsilon;&#770;</strong><sub><em>a,&ell;</em></sub>, <strong>&epsilon;&#770;</strong><sub><em>b,&ell;</em></sub>).</li>
-    </ol>
-  </section>
-
-  <hr class="section-divider" />
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 2. MODEL, METHODS & WATER MANIFOLD (Paper §3 & Fig. 1)      -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="model-method">
-    <h2>2. Materials, Methods &amp; Single-Concept Intuition <span class="paper-badge">Paper &sect;3 &middot; Fig. 1</span></h2>
-
-    <p>
-      We analyze <code>facebook/nllb-200-distilled-600M</code>, the dense 600M-parameter checkpoint distilled from NLLB-200's
-      54.5B Mixture-of-Experts translation model (NLLB Team et al., 2022). Its shared 12-layer Transformer encoder
-      (hidden dimension <em>d</em> = 1024, 16 attention heads, 256,000-token SentencePiece vocabulary) maps all source
-      languages into a common representational space before target-language generation is conditioned on a decoder prefix token.
-    </p>
-
-    <h3>Stimulus Corpora &amp; Outlier Quality Filtering (Paper &sect;3.1)</h3>
-    <p>
-      Our primary lexical corpus comprises <strong>101 core concepts from the Swadesh list</strong> (Swadesh, 1952) translated
-      across 141 candidate NLLB-200 languages. Applying an automated, non-subjective quality filter (excluding 6 languages
-      whose mean embedding distance exceeded 3&times; the interquartile fence above Q3 due to script mismatch or archaic
-      literary glosses: <code>ary_Arab</code>, <code>bod_Tibt</code>, <code>uzb_Latn</code>, <code>knc_Latn</code>,
-      <code>san_Deva</code>, and <code>ban_Latn</code>) yields <strong>135 languages</strong> spanning 19 language families and
-      24 writing systems (13,635 concept&ndash;language pairs). We complement the Swadesh list with two 60-item non-Swadesh
-      benchmarks (an uncurated modern loanword set and a POS-matched non-loanword concrete noun set) and the 11 basic color
-      terms of Berlin and Kay (1969).
-    </p>
-
-    <h3>Dual Embedding Extraction Regimes &amp; Isotropy Correction (Paper &sect;3.2)</h3>
-    <ol>
-      <li>
-        <strong>Shared Carrier-Frame Regime:</strong> Each target-language word is spliced into a uniform English grammatical slot
-        &mdash; <code>"I saw a {word} near the river."</code> (or <code>"I drink {word}."</code> for the single-concept
-        illustration below) &mdash; with the SentencePiece source-language prefix set to the target language
-        (<code>tokenizer.src_lang = lang_code</code>). Subword hidden states matching the exact character span of
-        <code>{word}</code> are isolated and mean-pooled, achieving <strong>13,635 / 13,635 (100.0%) exact target-span
-        alignment</strong> with zero full-sentence fallbacks.
-      </li>
-      <li>
-        <strong>Decontextualized Bare-Word Regime:</strong> Each native word is encoded in complete isolation with its native
-        language prefix and zero surrounding English context tokens, isolating intrinsic lexical representations prior to
-        contextual self-attention mixing.
-      </li>
-      <li>
-        <strong>All-But-The-Top (ABTT) Isotropy Correction:</strong> Following Mu and Viswanath (2018) and Rajaee and Pilehvar
-        (2022), we subtract the global mean and project out the top <em>k</em> = 3 dominant principal components (validating
-        stability across <em>k</em> &isin; {0, 1, 3, 5, 10}; Paper Equation 4).
-      </li>
-    </ol>
-  </section>
-
-  <!-- Single-Concept Intuition: "water" (Paper Figure 1) -->
-  <section class="prose" id="conceptual-manifold">
-    <h3>Single-Concept Intuition: The &ldquo;water&rdquo; Manifold Across 29 Languages <span class="paper-badge">Paper &sect;3.2 &middot; Fig. 1</span></h3>
-
-    <p>
-      To build geometric intuition before scaling to all 13,635 Swadesh items, consider a single concept:
-      <strong>&ldquo;water&rdquo;</strong> embedded across 29 typologically diverse languages inside the carrier template
-      <code>"I drink {word}."</code>. Below are the native lexical items and their 3D PCA projection alongside the
-      29 &times; 29 pairwise cosine similarity matrix (corresponding to <strong>Paper Figure 1</strong>,
-      <code>fig_water_manifold.pdf</code>).
-    </p>
-
-    <div id="sampleTranslations" class="translation-grid">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading pre-computed data&hellip;</div>
-    </div>
-
-    <div id="carrierSentence" class="carrier-sentence"></div>
-  </section>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div id="scatterRaw" class="chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 1a (Paper Figure 1b).</strong> 3D PCA projection of NLLB-200 encoder embeddings for &ldquo;water&rdquo;
-      across 29 languages (colored by language family). Drag to rotate in 3D. Genealogical relatives cluster tightly, while
-      typologically distant languages remain confined to a coherent conceptual neighborhood.
-    </p>
-  </div>
-
-  <div id="manifoldStats" class="stat-row" style="max-width:var(--figure-col);margin:8px auto 24px">
-    <div class="loading-placeholder" style="min-height:auto;padding:12px"><span class="spinner"></span> Loading&hellip;</div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div id="similarityHeatmap" class="chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 1b (Paper Figure 1a).</strong> Pairwise cosine similarity matrix for &ldquo;water&rdquo; across
-      29 languages across diverse scripts (Latin, Cyrillic, Arabic, Devanagari, Han, Kanji, Hangul).
-    </p>
-  </div>
-
-  <hr class="section-divider" />
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 3. RESULTS OVERVIEW & MASTER TABLE 1 (Paper §4 & Table 1)   -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="results">
-    <h2>3. Empirical Results <span class="paper-badge">Paper &sect;4 &middot; Table 1</span></h2>
-    <p>
-      The interactive table below reproduces <strong>Paper Table 1</strong> (<code>tab:master-summary</code>), summarizing the
-      sample sizes, extraction regimes, primary metrics, exact statistical values, and principal conclusions across all six
-      experiments. Click any experiment row to jump directly to its interactive visualizations on this page.
-    </p>
-  </section>
-
-  <div class="master-table-wrap" id="master-summary-table">
-    <table class="master-table">
-      <thead>
-        <tr>
-          <th>Experiment &amp; Control (Click to Jump)</th>
-          <th>Scope / Sample</th>
-          <th>Regime</th>
-          <th>Primary Metric</th>
-          <th>Statistic &amp; Effect Size</th>
-          <th>Principal Finding</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><a href="#sec-results-csm">1a. Conceptual Store (CSM)</a></td>
-          <td>101 concepts &times; 135 langs</td>
-          <td>Bare word</td>
-          <td>Between/within distance ratio</td>
-          <td>1.15 &rarr; 2.46 (<strong>2.14&times;</strong>; null 1.01)</td>
-          <td>Language shift <strong>&ell;&#770;</strong> (25.7% SS, PR = 13.3) removed; cross-script 2.27&times;</td>
-        </tr>
-        <tr>
-          <td><a href="#sec-results-csm">1b. Conceptual Store (CSM)</a></td>
-          <td>101 concepts &times; 135 langs</td>
-          <td>Carrier frame</td>
-          <td>Between/within distance ratio</td>
-          <td>2.25 &rarr; 2.69 (<strong>1.19&times;</strong>; null 1.01)</td>
-          <td>Frame reduces <strong>&ell;&#770;</strong> to 3.8% SS; converges to same store (PR = 38.7)</td>
-        </tr>
-        <tr>
-          <td><a href="#val-layerwise">1c. Layer-Wise Trajectory</a></td>
-          <td>101 concepts &times; 39 langs</td>
-          <td>Carrier (L0&ndash;L11)</td>
-          <td>Mean convergence &amp; CSM</td>
-          <td>L0: 0.35 &rarr; L10: <strong>0.86</strong> (L11: 0.80)</td>
-          <td>Peak <em>C(c)</em> at L10; CSM inflection at L6 (4.01 at L11 via +47.1% cone expansion)</td>
-        </tr>
-        <tr>
-          <td><a href="#sec-results-hierarchy">2a. Swadesh Hierarchy &amp; ANOVA</a></td>
-          <td>101 concepts &times; 135 langs</td>
-          <td>Carrier (ABTT <em>k</em>=3)</td>
-          <td>Pairwise <em>C(c)</em> &amp; 8-cat. ANOVA</td>
-          <td><strong>&eta;&sup2; = 25.4%</strong>, <em>F</em>(7,93) = 4.53 (<em>p</em> = 2.21&times;10<sup>&minus;4</sup>)</td>
-          <td>Category explains &gt;20&times; surface form; partial <em>F</em> = 7.74; bare &eta;&sup2; = 18.4%</td>
-        </tr>
-        <tr>
-          <td><a href="#val-isotropy">2b. Isotropy Sensitivity</a></td>
-          <td><em>k</em> &isin; {0, 1, 3, 5, 10}</td>
-          <td>Carrier frame</td>
-          <td>Spearman rank corr. &rho;<sub>s</sub></td>
-          <td><strong>&rho;<sub>s</sub> = 0.990</strong> (<em>p</em> = 4.93&times;10<sup>&minus;87</sup>)</td>
-          <td>Concept ranking invariant to PC removal (&rho;<sub>s</sub> &ge; 0.98 across all <em>k</em>)</td>
-        </tr>
-        <tr>
-          <td><a href="#val-carrier">2c. Carrier vs. Bare Word</a></td>
-          <td>101 concepts &times; 135 langs</td>
-          <td>Both regimes</td>
-          <td>Rank &rho;<sub>s</sub> &amp; paired <em>t</em>-test</td>
-          <td><strong>&rho;<sub>s</sub> = 0.867</strong> (<em>p</em> = 1.12&times;10<sup>&minus;31</sup>); &Delta;&mu; = +0.128</td>
-          <td>Rank order preserved; shared frame shifts baseline upward (<em>t</em> = 15.70)</td>
-        </tr>
-        <tr>
-          <td><a href="#sec-results-confounds">3a. Surface &amp; Fertility Controls</a></td>
-          <td>101 concepts &times; 92 Latin langs</td>
-          <td>Carrier (ABTT <em>k</em>=3)</td>
-          <td>OLS regression <em>R</em>&sup2;</td>
-          <td>Ortho <em>R</em>&sup2; = 0.012; Phon <em>R</em>&sup2; = 0.000; Fert <em>R</em>&sup2; = 0.037</td>
-          <td>Neither surface overlap nor subword fertility drives Swadesh 101</td>
-        </tr>
-        <tr>
-          <td><a href="#val-controlled">3b. POS &amp; Strict Concrete Nouns</a></td>
-          <td>52 Swadesh vs. 60/52 ctrl</td>
-          <td>Carrier (39 langs)</td>
-          <td>Mann-Whitney <em>U</em> &amp; ANCOVA</td>
-          <td>ABTT <em>p</em> = 8.40&times;10<sup>&minus;4</sup> (<em>d</em> = 0.54); strict <strong><em>d</em> = 0.69</strong></td>
-          <td>Mediated by Zipfian subword compactness (1.73 vs. 2.21 tokens, <em>p</em> = 7.43&times;10<sup>&minus;7</sup>)</td>
-        </tr>
-        <tr>
-          <td><a href="#sec-results-phylo">4a. Subfamily Phylogeny</a></td>
-          <td>321 within-subfamily pairs</td>
-          <td>Carrier &amp; Bare</td>
-          <td>Block-perm. &amp; cross-script &rho;<sub>s</sub></td>
-          <td><strong>&rho;<sub>s</sub> = 0.65</strong> (LDND <strong>0.67</strong>, block <em>p</em> = 1.00&times;10<sup>&minus;4</sup>)</td>
-          <td>Genealogical signal holds across disjoint scripts (<em>n</em> = 53, &rho;<sub>s</sub> = 0.57&ndash;0.60)</td>
-        </tr>
-        <tr>
-          <td><a href="#sec-results-phylo">4b. Global Mantel Test</a></td>
-          <td>C(88,2) = 3,828 lang pairs</td>
-          <td>Carrier vs. Bare</td>
-          <td>Mantel &rho;<sub>s</sub> (999 perms)</td>
-          <td>Carrier &rho;<sub>s</sub> = 0.13 (<em>p</em> = 0.020); Bare <strong>&rho;<sub>s</sub> = 0.24</strong> (<em>p</em> = 0.001)</td>
-          <td>Cross-family ASJP saturation (81.8% pairs) attenuates global &rho;<sub>s</sub></td>
-        </tr>
-        <tr>
-          <td><a href="#sec-results-colex">5. CLICS&sup3; Colexification</a></td>
-          <td>C(101,2) = 5,050 concept pairs</td>
-          <td>Carrier &amp; Bare</td>
-          <td>String-distinct &amp; within-cat. <em>U, &rho;<sub>s</sub></em></td>
-          <td><em>U</em> = 492,477, <em>p</em> = 1.55&times;10<sup>&minus;33</sup>, <strong><em>d</em> = 1.43</strong>; within-cat &rho;<sub>s</sub> = 0.32</td>
-          <td>Separates 1-fam homophony (0.30) from &ge;3-fam polysemy (0.37); bare <em>d</em> = 1.79</td>
-        </tr>
-        <tr>
-          <td><a href="#sec-results-domains">6a. Berlin &amp; Kay Colors</a></td>
-          <td>11 color terms &times; 135 langs</td>
-          <td>Carrier &amp; Bare</td>
-          <td>PC1 vs. B&amp;K evolutionary stage</td>
-          <td>Carrier <strong>&rho;<sub>s</sub> = 0.93</strong> (<em>p</em> = 8.48&times;10<sup>&minus;5</sup>); Bare <strong>&rho;<sub>s</sub> = 0.91</strong></td>
-          <td>PC1 recovers Stage I &rarr; VII; length-controlled <em>r</em> = 0.70 (<em>p</em> = 0.017)</td>
-        </tr>
-        <tr>
-          <td><a href="#val-offset">6b. Relational Offsets</a></td>
-          <td>15 semantic vs. 7/15 ctrl</td>
-          <td>Carrier &amp; Bare</td>
-          <td>Residual <em>S</em><sub>resid</sub> &amp; coupling</td>
-          <td><em>U</em> = 90, <em>p</em> = 0.003, <strong><em>d</em> = 1.06</strong>; coupling <em>p</em> = 5.86&times;10<sup>&minus;6</sup></td>
-          <td>100% perturbation co-rotation (+0.17/+0.23 vs. 0.00); POS-matched <em>p</em> = 3.55&times;10<sup>&minus;5</sup></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 3.1 ADDITIVE LANGUAGE-SHIFT & LAYERWISE (Paper §4.1)        -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="sec-results-csm">
-    <h3 id="val-conceptual-store">3.1 Additive Language-Shift Geometry &amp; Layer-Wise Emergence <span class="paper-badge">Paper &sect;4.1 &middot; Exps 1a&ndash;1c &middot; Figs. 2&ndash;4</span></h3>
-
-    <p>
-      We first test our central structural hypothesis (Paper Equation 1): that NLLB-200's encoder representations decompose into
-      a shared conceptual centroid <strong>&mu;&#770;</strong><sub><em>c</em></sub> plus an additive per-language shift
-      <strong>&ell;&#770;</strong>. Applying exact two-way sum-of-squares partitioning across all 101 &times; 135 = 13,635
-      embeddings shows how contextual framing redistributes variance between language identity and concept identity:
-    </p>
-    <ul>
-      <li>
-        <strong>Decontextualized Bare-Word Regime:</strong> Concept centroids <strong>&mu;&#770;</strong><sub><em>c</em></sub>
-        account for <strong>44.7%</strong> of total centered variance, per-language shifts <strong>&ell;&#770;</strong> account
-        for <strong>25.7%</strong>, and the concept-by-language interaction residual <strong>&epsilon;&#770;</strong><sub><em>c,&ell;</em></sub>
-        accounts for <strong>29.6%</strong>.
-      </li>
-      <li>
-        <strong>Shared Carrier-Frame Regime (<code>"I saw a {word} near the river."</code>):</strong> Self-attention with the shared
-        context tokens reduces per-language shift variance nearly sevenfold to <strong>3.8%</strong>, while concept centroids
-        expand to <strong>64.4%</strong> and the interaction residual remains stable at <strong>31.8%</strong>.
-      </li>
-      <li>
-        <strong>Participation Ratio (PR) Dimensionality Asymmetry (generalizing Chang et al., 2022):</strong> Eigendecomposition
-        of the doubly-centered distance matrices reveals that the language-shift subspace {<strong>&ell;&#770;</strong>} is
-        concentrated in a low-dimensional manifold with participation ratio
-        <strong>PR = (&Sigma;&lambda;<sub><em>i</em></sub>)&sup2; / &Sigma;&lambda;<sub><em>i</em></sub>&sup2; = 13.3</strong>
-        on bare words (66.6% of variance in the top 10 PCs; PR = 18.8 in the carrier frame), whereas the conceptual manifold
-        {<strong>&mu;&#770;</strong><sub><em>c</em></sub>} spans nearly <strong>three times the effective dimensionality
-        (PR = 38.7</strong>, with the top 10 PCs capturing only 40.1% of variance).
-      </li>
-    </ul>
-
-    <div class="hypothesis-box">
-      <div class="hypothesis-label">Experiments 1a &amp; 1b &mdash; Conceptual Store Metric (Paper Figure 2)</div>
-      <p>
-        Compared against a concept-permutation null (CSM<sub>null</sub> = 1.01 &plusmn; 0.0004), subtracting per-language mean vectors
-        <strong>&ell;&#770;</strong> increases the between-concept to within-concept cosine distance ratio (CSM) on
-        <strong>decontextualized native bare words from 1.15 to 2.46 (a 2.14&times; improvement</strong>; vs. 1.76 under simple
-        global mean-centering), and across <strong>strictly disjoint scripts from 1.15 to 2.60 (2.27&times;)</strong>. In the
-        shared carrier frame, raw CSM starts higher at 2.25 and rises to <strong>2.69 (1.19&times;</strong>; cross-script
-        2.47 &rarr; 2.94, 1.19&times;) after per-language centering, showing that both regimes converge onto the same underlying
-        conceptual store once language offsets are removed.
-      </p>
-    </div>
-  </section>
-
-  <div id="storeResults" class="prose">
-    <div class="stat-row" id="storeStats">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-    </div>
-  </div>
-  <div id="storeImprovement" class="prose" style="display:none"></div>
-
-  <section class="prose">
-    <h4 id="val-layerwise">Layer-Wise Emergence &amp; POS-Selective Terminal Unpacking Across Encoder Blocks 0&ndash;11 <span class="paper-badge">Paper &sect;4.1 &middot; Exp 1c &middot; Fig. 3</span></h4>
-    <p>
-      To trace how this shared conceptual manifold is constructed across depth, we evaluate both Swadesh convergence and CSM at
-      every encoder layer <em>l</em> &isin; {0, &hellip;, 11} across our 39-language typologically balanced subset (<strong>Paper Figure 3</strong>,
-      <code>fig_layerwise_trajectory.pdf</code>). Cross-lingual convergence rises sharply from <strong>0.35 at Layer 0</strong>
-      (largest single-layer jump at Layer 1) to reach <strong>peak cross-lingual alignment at Layer 10 (&mu; = 0.86)</strong>,
-      before dipping slightly to <strong>0.80 at Layer 11</strong> as representations prepare for decoder cross-attention.
-    </p>
-    <p>
-      Why does raw convergence dip slightly from Layer 10 (0.86) to Layer 11 (0.80) while language-centered CSM continues rising
-      from 3.89 (Layer 10) to its global peak of <strong>4.01 at Layer 11</strong> (after its steepest mid-network inflection at
-      Layer 6)? Decomposing the CSM numerator and denominator reveals the exact geometric mechanism (Voita et al., 2019, 2021):
-    </p>
-    <ul>
-      <li>
-        <strong>Layers 6 &rarr; 10 (Within-Concept Contraction):</strong> Raw between-concept centroid cosine distance stays
-        virtually constant (0.466 &rarr; 0.462) while within-concept cross-lingual dispersion contracts by <strong>43.3%</strong>
-        (0.240 &rarr; 0.136), driving centered CSM to 3.89.
-      </li>
-      <li>
-        <strong>Layer 10 &rarr; 11 (Anisotropic Cone Expansion &amp; POS-Selective Unpacking):</strong> From Layer 10 to Layer 11,
-        within-concept dispersion expands by <strong>+45.5%</strong> (0.136 &rarr; 0.198), <em>but between-concept centroid
-        separation expands even faster by <strong>+47.1%</strong> (0.462 &rarr; 0.680)</em> as the final LayerNorm and FFN open
-        the representation cone for decoder cross-attention, lifting centered CSM to 4.01. Crucially, concrete nouns fitting the
-        carrier template's nominal slot (<em>rain, tree, dog, fish, bird, cloud, star</em>) <strong>do not dip at all at Layer 11</strong>
-        (peaking at <em>C(c)</em> = 0.95&ndash;0.96); the late-layer divergence is driven selectively by grammatical
-        <strong>Pronouns (&Delta; = &minus;0.15)</strong> and <strong>Actions/verbs (&Delta; = &minus;0.09)</strong> unpacking
-        target-language morphosyntactic features (person, number, valency) for decoding.
-      </li>
-    </ul>
-  </section>
-
-  <div id="layerwiseResults" class="prose">
-    <div class="stat-row" id="layerwiseStats">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-    </div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner figure-row">
-      <div id="layerwiseConvergence" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="layerwiseCSM" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 2a (Paper Figure 3a&ndash;b).</strong> <em>Left:</em> Mean Swadesh convergence across encoder
-      layers 0&ndash;11 (steepest jump at Layer 1, peak alignment at Layer 10 with 0.86, morphosyntactic specialization at
-      Layer 11 with 0.80). <em>Right:</em> Raw and language-centered Conceptual Store Metric (CSM) across layers (inflection at
-      Layer 6, reaching 4.01 at Layer 11).
-    </p>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div id="layerwiseHeatmap" class="chart chart-tall">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 2b (Paper Figure 3c).</strong> Per-concept convergence heatmap across encoder layers 0&ndash;11.
-      Concrete nouns align several layers earlier and peak at Layer 11 (0.95&ndash;0.96), whereas grammatical pronouns and
-      verbs diverge at Layer 11 as morphosyntax unpacks for the decoder.
-    </p>
-  </div>
-
-  <section class="prose">
-    <h4>2D &amp; 3D Concept Maps Across 19 Language Families <span class="paper-badge">Paper &sect;4.1 &middot; Fig. 4</span></h4>
-    <p>
-      Projecting the language-centered concept centroids <strong>&mu;&#770;</strong><sub><em>c</em></sub> and per-family
-      sub-centroids into a shared PCA space (<strong>Paper Figure 4</strong>, <code>fig_concept_map.pdf</code>) confirms that
-      NLLB-200 organizes the core lexicon into universal semantic domains (separating Pronouns, People, Body Parts, Nature, and
-      Actions) rather than collapsing by language family. Use the interactive controls below to filter by language family, toggle
-      convex hulls, or switch between 2D and 3D views.
-    </p>
-  </section>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div class="map-controls concept-map-controls" id="conceptMapControls">
-        <select id="conceptMapSelect">
-          <option value="overall">Overall (all languages)</option>
-          <option value="all-families">All Families (overlay)</option>
-        </select>
-        <span class="map-control-sep">Color by:</span>
-        <select id="conceptMapColorBy">
-          <option value="category">Semantic Category</option>
-          <option value="family">Language Family</option>
-        </select>
-        <label>
-          <input type="checkbox" id="conceptMapOverlay" checked />
-          Show average (grey)
-        </label>
-        <label>
-          <input type="checkbox" id="conceptMapHulls" />
-          Convex hulls
-        </label>
-        <span class="map-control-sep">View:</span>
-        <select id="conceptMapProjection">
-          <option value="pc12">PC1 vs PC2</option>
-          <option value="pc13">PC1 vs PC3</option>
-          <option value="pc23">PC2 vs PC3</option>
-          <option value="3d">3D</option>
-        </select>
-      </div>
-      <div id="conceptMapPlot" class="chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="conceptMap3D" class="chart" style="display:none">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 3 (Paper Figure 4).</strong> PCA concept map of 101 Swadesh concepts pooled across 19 language
-      families (135 languages). Select any family or &ldquo;All Families&rdquo; to inspect domain organization, toggle convex
-      hulls, or switch to 3D projection.
-    </p>
-  </div>
-
-  <hr class="section-divider" />
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 3.2 SWADESH HIERARCHY, ISOTROPY & CARRIER (Paper §4.2)      -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="sec-results-hierarchy">
-    <h3 id="swadesh-convergence">3.2 Swadesh Convergence Hierarchy, Isotropy Robustness &amp; Carrier-Frame Baseline <span class="paper-badge">Paper &sect;4.2 &middot; Exps 2a&ndash;2c &middot; Figs. 5&ndash;8</span></h3>
-
-    <p>
-      Across all 101 Swadesh concepts and 135 languages (ABTT-corrected <em>k</em> = 3), mean cross-lingual convergence is
-      <strong>0.58 &plusmn; 0.17</strong>, spanning a wide dynamic range from <strong>0.12 (<em>louse</em>)</strong> to
-      <strong>0.91 (<em>night</em>)</strong>. Grouping concepts into eight semantic categories exposes a robust concreteness and
-      part-of-speech hierarchy mirroring <em>Multi-SimLex</em> (Vuli&#263; et al., 2020; <strong>Paper Figures 5 &amp; 6</strong>):
-      <strong>People (0.77 &plusmn; 0.05)</strong> and <strong>Nature (0.72 &plusmn; 0.15)</strong> converge most tightly, followed
-      by Animals (0.60 &plusmn; 0.24), Properties (0.57 &plusmn; 0.11), Body parts (0.55 &plusmn; 0.17), Other (0.54 &plusmn; 0.20),
-      and Actions/verbs (0.54 &plusmn; 0.13), while grammatical <strong>Pronouns/deictics rank lowest (0.45 &plusmn; 0.08)</strong>.
-    </p>
-    <p>
-      A one-way ANOVA confirms that semantic category explains <strong>&eta;&sup2; = 25.4% of total convergence variance</strong>
-      (<em>F</em>(7, 93) = 4.53, <em>p</em> = 2.21 &times; 10<sup>&minus;4</sup>; Kruskal-Wallis <em>H</em> = 28.00,
-      <em>p</em> = 2.20 &times; 10<sup>&minus;4</sup>)&mdash;more than twenty times the variance explained by surface orthography or
-      phonology. This semantic hierarchy <strong>replicates on decontextualized native bare words (&eta;&sup2; = 18.4%</strong>,
-      <em>F</em>(7, 93) = 3.00, <em>p</em> = 0.007) and strengthens further in a partial <em>F</em>-test controlling simultaneously
-      for subword fertility and word length (<em>F</em>(7, 91) = 7.74, <em>p</em> = 2.51 &times; 10<sup>&minus;7</sup>).
-    </p>
-  </section>
-
-  <div class="figure">
-    <div class="figure-inner convergence-scatter-outer">
-      <div id="convergenceScatter" class="chart convergence-scatter-chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 4a (Paper Figure 9 Overview).</strong> Every Swadesh concept plotted by mean cross-lingual
-      phonetic similarity (x-axis) vs. ABTT-corrected embedding convergence (y-axis), colored by semantic category. Hover over
-      any point to inspect its concept statistics.
-    </p>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div id="categorySummary" class="chart chart-medium">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="categorySummaryAllItems" class="figure-3c-scroll" aria-label="All tested items">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 4b (Paper Figures 5 &amp; 6).</strong> Mean convergence by Swadesh semantic category alongside
-      orthographic and phonetic similarity, paired with an interactive sortable table of all 101 Swadesh items. Individual
-      low-convergence outliers reflect English lexical polysemy (<em>bark, lie, fly</em>) or low-frequency vocabulary
-      (<em>louse, grease</em>).
-    </p>
-  </div>
-
-  <section class="prose">
-    <h4 id="val-isotropy">Isotropy Correction Sensitivity Across <em>k</em> &isin; {0, 1, 3, 5, 10} <span class="paper-badge">Paper &sect;4.2 &middot; Exp 2b &middot; Fig. 7</span></h4>
-    <p>
-      To verify that the Swadesh hierarchy is not an artifact of ABTT preprocessing, we compare raw (<em>k</em> = 0) and
-      ABTT-corrected (<em>k</em> = 3) concept rankings across all 101 concepts (<strong>Paper Figure 7</strong>,
-      <code>fig_isotropy_validation.pdf</code>). Rank agreement is near-perfect (<strong>Spearman &rho;<sub>s</sub> = 0.990,
-      <em>p</em> = 4.93 &times; 10<sup>&minus;87</sup></strong>), and sweeping the number of removed principal components across
-      <em>k</em> &isin; {0, 1, 3, 5, 10} yields pairwise rank correlations spanning <strong>&rho;<sub>s</sub> &isin; [0.98, 1.00]</strong>,
-      with mean convergence exhibiting a sharp knee from <em>k</em> = 0 (0.72) to <em>k</em> = 1 (0.59) before plateauing across
-      <em>k</em> = 3 (0.58) to <em>k</em> = 10 (0.56).
-    </p>
-  </section>
-
-  <div id="isotropyResults" class="prose">
-    <div class="stat-row" id="isotropyStats">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-    </div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner figure-row">
-      <div id="isotropyScatter" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="isotropyCompare" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 5 (Paper Figure 7).</strong> <em>Left:</em> Raw vs. ABTT-corrected (<em>k</em> = 3) convergence
-      scores across 101 Swadesh concepts (&rho;<sub>s</sub> = 0.990). <em>Right:</em> Top-20 concepts before and after isotropy
-      correction.
-    </p>
-  </div>
-
-  <section class="prose">
-    <h4 id="val-carrier">Carrier-Frame vs. Decontextualized Bare-Word Baseline <span class="paper-badge">Paper &sect;4.2 &middot; Exp 2c &middot; Fig. 8</span></h4>
-    <p>
-      Comparing concept convergence in the shared English carrier frame (<code>"I saw a {word} near the river."</code>) against
-      decontextualized native bare words across all 101 concepts and 135 languages (<strong>Paper Figure 8</strong>,
-      <code>fig_carrier_baseline.pdf</code>) demonstrates two complementary facts: first, the relative rank ordering of concepts
-      is highly invariant across regimes (<strong>Spearman &rho;<sub>s</sub> = 0.867, <em>p</em> = 1.12 &times; 10<sup>&minus;31</sup></strong>);
-      second, self-attention over shared English context tokens shifts mean absolute convergence upward by
-      <strong>&Delta;&mu; = +0.128</strong> (from &mu;<sub>bare</sub> = 0.46 to &mu;<sub>ctx</sub> = 0.58; paired
-      <em>t</em> = 15.70, <em>p</em> = 9.87 &times; 10<sup>&minus;29</sup>). Thus, the carrier frame acts as an additive baseline
-      shift rather than generating the semantic hierarchy.
-    </p>
-  </section>
-
-  <div id="carrierBaselineResults" class="prose">
-    <div class="stat-row" id="carrierBaselineStats">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-    </div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner figure-row">
-      <div id="carrierBaselineScatter" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="carrierBaselineSlopegraph" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 6 (Paper Figure 8).</strong> <em>Left:</em> Contextualized (carrier frame) vs. decontextualized
-      (bare word) convergence across 101 Swadesh concepts (&rho;<sub>s</sub> = 0.867; mean shift &Delta;&mu; = +0.128).
-      <em>Right:</em> Slopegraph of the top-20 concepts under each condition.
-    </p>
-  </div>
-
-  <hr class="section-divider" />
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 3.3 CONFOUNDS & ZIPFIAN COMPACTNESS (Paper §4.3)            -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="sec-results-confounds">
-    <h3>3.3 Ruling Out Surface-Form Confounds &amp; Isolating Zipfian Subword Compactness <span class="paper-badge">Paper &sect;4.3 &middot; Exps 3a&ndash;3b &middot; Figs. 9&ndash;10</span></h3>
-
-    <p>
-      Could high cross-lingual convergence merely reflect shared orthography, cognate roots, international loanwords, or subword
-      tokenization length rather than conceptual alignment? Across all <strong>92 Latin-script languages</strong> (4,186 language
-      pairs), we regress ABTT-corrected convergence against orthographic similarity (1 &minus; NLD), phonologically normalized
-      similarity, character length, and SentencePiece subword fertility (<strong>Paper Figure 9</strong>,
-      <code>fig_swadesh_ranking.pdf</code>). Neither orthographic overlap (<strong><em>R</em>&sup2; = 0.012, <em>p</em> = 0.272</strong>),
-      phonological similarity (<strong><em>R</em>&sup2; = 0.000, <em>p</em> = 0.929</strong>), character length
-      (<em>R</em>&sup2; = 0.000, <em>p</em> = 0.837), nor subword fertility (<em>R</em>&sup2; = 0.037, <em>p</em> = 0.055)
-      explains Swadesh convergence: over <strong>98.7% of convergence variance is independent of shared surface form</strong>.
-    </p>
-  </section>
-
-  <div id="decompStats" class="stat-row" style="max-width:var(--figure-col);margin:8px auto 24px">
-    <div class="loading-placeholder" style="min-height:auto;padding:12px"><span class="spinner"></span> Loading&hellip;</div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner figure-row">
-      <div id="decompScatterOrtho" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="decompScatterPhon" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 7 (Paper Figure 9).</strong> Variance decomposition of Swadesh embedding convergence against
-      surface-form similarity across 92 Latin-script languages. <em>Left:</em> Orthographic similarity (<em>R</em>&sup2; = 0.012,
-      <em>p</em> = 0.272). <em>Right:</em> Phonetic similarity (<em>R</em>&sup2; = 0.000, <em>p</em> = 0.929).
-    </p>
-  </div>
-
-  <section class="prose">
-    <h4 id="val-comparison">Disentangling the Loanword Confound from POS-Matched Concrete Nouns <span class="paper-badge">Paper &sect;4.3 &middot; Exp 3b &middot; Fig. 10</span></h4>
-    <p>
-      Comparing the 101 Swadesh items against an uncurated baseline of 60 modern international terms (e.g.,
-      <em>telephone, radio, coffee, internet, hotel</em>) across 39 languages yields artificially higher raw convergence for the
-      modern set (0.89 vs. 0.80) because modern international loanwords have <strong>twice the cross-lingual orthographic
-      overlap (0.26 vs. 0.13)</strong>, allowing shared SentencePiece stems to inflate similarity.
-    </p>
-  </section>
-
-  <div id="comparisonResults" class="prose">
-    <div class="stat-row" id="comparisonStats">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-    </div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner figure-row">
-      <div id="comparisonBoxPlot" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="comparisonHistogram" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 8a (Paper Figure 10b Baseline).</strong> Uncurated modern loanword baseline (orthographic
-      similarity 0.26) vs. 101 Swadesh items (orthographic similarity 0.13). Shared international stems inflate the loanword
-      distribution.
-    </p>
-  </div>
-
-  <section class="prose">
-    <h4 id="val-controlled">Controlled POS-Matched &amp; Strictly Tangible Concrete Nouns: Zipfian Subword Mediation</h4>
-    <p>
-      When we replace modern loanwords with <strong>60 non-loanword concrete nouns</strong> (e.g., <em>hammer, basket, axe,
-      spider, needle</em>; orthographic similarity 0.13) and compare them against <strong>Swadesh core concrete nouns
-      (<em>n</em> = 52, orthographic similarity 0.12; Paper Figure 10a)</strong>, Swadesh core nouns converge significantly more
-      strongly both in raw embedding space (<strong>0.83 vs. 0.78</strong>; Mann-Whitney <em>U</em> = 2,016, <em>p</em> = 0.004,
-      Cohen's <em>d</em> = 0.45) and after ABTT isotropy correction (<strong>0.75 vs. 0.65</strong>; <em>U</em> = 2,099,
-      <em>p</em> = 8.40 &times; 10<sup>&minus;4</sup>, <strong>Cohen's <em>d</em> = 0.54</strong>). Excluding 8 semi-abstract
-      state nouns (<em>anger, fear, hunger, thirst, dream, harvest, shadow, well</em>) to form a <strong>strictly concrete
-      52-vs.-52 tangible noun comparison</strong> widens this separation even further (raw 0.83 vs. 0.76, <em>U</em> = 1,846,
-      <em>p</em> = 7.16 &times; 10<sup>&minus;4</sup>, <em>d</em> = 0.59; ABTT <strong>0.75 vs. 0.63, <em>U</em> = 1,933,
-      <em>p</em> = 8.03 &times; 10<sup>&minus;5</sup>, <em>d</em> = 0.69</strong>).
-    </p>
-    <p>
-      <strong>Mechanistic Source (Zipf's Law of Abbreviation):</strong> Across world languages, culturally universal core nouns
-      are predominantly monomorphemic roots and are significantly shorter than peripheral artifact nouns (<strong>4.19 vs. 4.85
-      characters, <em>p</em> = 9.02 &times; 10<sup>&minus;9</sup></strong>), resulting in fewer SentencePiece subword tokens per
-      word (<strong>1.73 vs. 2.21 tokens/word</strong>). In an ANCOVA regressing ABTT convergence on the Swadesh indicator,
-      subword fertility, and orthographic overlap, subword compactness strongly predicts convergence
-      (<strong><em>t</em> = &minus;5.26, <em>p</em> = 7.43 &times; 10<sup>&minus;7</sup></strong>) and fully mediates the direct
-      Swadesh indicator (<em>p</em> = 0.510)&mdash;showing how Zipfian lexical brevity translates into tighter atomic alignment
-      in neural embedding space.
-    </p>
-  </section>
-
-  <div id="controlledCompResults" class="prose">
-    <div class="stat-row" id="controlledCompStats">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-    </div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner figure-row">
-      <div id="controlledCompBox" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="controlledCompHistogram" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 8b (Paper Figure 10a).</strong> Controlled Swadesh vs. non-Swadesh concrete noun comparison
-      matched on part of speech and low orthographic overlap (0.12 vs. 0.13), confirming higher convergence for core vocabulary
-      mediated by Zipfian subword compactness.
-    </p>
-  </div>
-
-  <hr class="section-divider" />
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 3.4 PHYLOGENETIC STRUCTURE (Paper §4.4)                     -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="sec-results-phylo">
-    <h3 id="phylogenetic">3.4 Genealogical Structure in Language-Pair Distances <span class="paper-badge">Paper &sect;4.4 &middot; Exps 4a&ndash;4b &middot; Figs. 11&ndash;12</span></h3>
-
-    <p>
-      Having examined concept-level geometry after removing language offsets, we next test whether the language-pair distances
-      <em>D</em><sub>emb</sub>(<em>&ell;, &ell;'</em>) themselves preserve historical phylogenetic relationships across all 135
-      languages (<strong>Paper Figure 11</strong>, <code>fig_phylogenetic.pdf</code>) and against external phonetic distances
-      from the Automated Similarity Judgment Program (ASJP v20; Wichmann et al., 2022; J&auml;ger, 2018) across the 88-language
-      intersection (3,828 pairs; <strong>Paper Figure 12</strong>, <code>fig_mantel_scatter.pdf</code>).
-    </p>
-
-    <div class="hypothesis-box">
-      <div class="hypothesis-label">Experiments 4a &amp; 4b &mdash; Stratified Genealogical Correlation, LDND &amp; RHM Asymmetry</div>
-      <p>
-        Within language subfamilies (<em>n</em> = 321 pairs), NLLB-200's pairwise embedding distances track historical phonetic
-        divergence with high fidelity under both standard ASJP NLD (<strong>&rho;<sub>s</sub> = 0.65</strong>, within-subfamily
-        block-permutation <em>p</em> = 1.00 &times; 10<sup>&minus;4</sup>, dyadic <em>p</em> = 2.40 &times; 10<sup>&minus;40</sup>;
-        bare-word &rho;<sub>s</sub> = 0.57, block <em>p</em> = 2.00 &times; 10<sup>&minus;4</sup>) and <strong>J&auml;ger's (2018)
-        off-diagonal normalized LDND metric (&rho;<sub>s</sub> = 0.67</strong>; NLD&ndash;LDND agreement &rho;<sub>s</sub> = 0.983).
-        Across <strong><em>n</em> = 53 strictly cross-script within-subfamily pairs</strong> (e.g., Russian&ndash;Polish,
-        Serbian&ndash;Croatian, Hindi&ndash;Urdu, Kazakh&ndash;Turkish), correlation remains equally strong
-        (<strong>&rho;<sub>s</sub> = 0.57</strong> in carrier frame, <em>p</em> = 6.95 &times; 10<sup>&minus;6</sup>;
-        <strong>&rho;<sub>s</sub> = 0.60</strong> on bare words, <em>p</em> = 2.41 &times; 10<sup>&minus;6</sup>; partial Mantel
-        controlling for shared script &rho;<sub>partial</sub> = 0.67). Because unrelated cross-family pairs (81.8% of all pairs)
-        saturate near ceiling (&rho;<sub>s</sub> = 0.04), pooled global Mantel correlation is &rho;<sub>s</sub> = 0.13
-        (<em>p</em> = 0.020; LDND 0.15) in the carrier frame and nearly doubles to <strong>&rho;<sub>s</sub> = 0.24
-        (<em>p</em> = 0.001)</strong> on decontextualized native bare words.
-      </p>
-    </div>
-  </section>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div class="vizToggle" id="phyloToggles" style="margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-        <button id="phyloPcaRawBtn" class="toggleBtn small active" onclick="setPhyloPcaMode('raw')">Language Clusters (Raw)</button>
-        <button id="phyloPcaCenteredBtn" class="toggleBtn small" onclick="setPhyloPcaMode('centered')">Concept Clusters (Mean-Centered)</button>
-        <span style="width:16px"></span>
-        <span style="font-size:13px;color:var(--fg-dim,#64748b);align-self:center">Labels:</span>
-        <button id="phyloLabelLangBtn" class="toggleBtn small active" onclick="setPhyloLabel('lang')">Language</button>
-        <button id="phyloLabelFamilyBtn" class="toggleBtn small" onclick="setPhyloLabel('family')">Family</button>
-        <button id="phyloLabelBothBtn" class="toggleBtn small" onclick="setPhyloLabel('both')">Both</button>
-      </div>
-      <div id="mdsPlot" class="chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 9a (3D Language Centroid PCA).</strong> 3D PCA projection of NLLB-200 language centroids across
-      135 languages colored by language family. Toggle between Raw (language-family clustering) and Mean-Centered
-      (concept-structure) views.
-    </p>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner dendro-scroll-outer">
-      <div id="dendrogram" class="chart chart-tall">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 9b (Paper Figure 11).</strong> Hierarchical clustering dendrogram of 135 languages derived from
-      pairwise NLLB-200 embedding distances averaged over the 101 Swadesh concepts. Scroll horizontally to inspect clades.
-    </p>
-  </div>
-
-  <section class="prose">
-    <h4>Stratified Mantel Test &amp; Revised Hierarchical Model (RHM) Resource Asymmetry <span class="paper-badge">Paper &sect;4.4 &middot; Fig. 12</span></h4>
-    <ul>
-      <li><strong style="color:#2563eb">Within-subfamily pairs (<em>n</em> = 321, NLD &rho;<sub>s</sub> = 0.65, LDND &rho;<sub>s</sub> = 0.67, block <em>p</em> = 1.00 &times; 10<sup>&minus;4</sup>)</strong>:
-        Romance, Germanic, Slavic, Indo-Iranian, Bantu, and Turkic pairs track phonetic divergence closely even across disjoint scripts (&rho;<sub>s</sub> = 0.57&ndash;0.60).</li>
-      <li><strong style="color:#f59e0b">Cross-branch Indo-European pairs (<em>n</em> = 374, &rho;<sub>s</sub> = 0.10)</strong>:
-        Deeper time depth (~4,000&ndash;6,000 years) erodes surface phonetic signal.</li>
-      <li><strong style="color:#dc2626">Unrelated cross-family pairs (<em>n</em> = 3,133, 81.8% of pairs, &rho;<sub>s</sub> = 0.04)</strong>:
-        ASJP edit distance saturates near ceiling (0.90&ndash;1.00) because unrelated families share zero cognates.</li>
-      <li><strong>Training-Resource Asymmetry (Kroll &amp; Stewart, 1994 RHM Analogue):</strong> High-resource national languages
-        (<em>n</em> = 40) cluster significantly closer to the shared cross-lingual conceptual store than lower-resource languages
-        (<em>n</em> = 95; mean cosine distance <strong>&mu; = 0.24 vs. 0.30, Mann-Whitney <em>U</em> = 690,
-        <em>p</em> = 2.80 &times; 10<sup>&minus;9</sup></strong>).</li>
-    </ul>
-  </section>
-
-  <div id="mantelResults" class="prose">
-    <div class="stat-row" id="mantelStats">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-    </div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div class="vizToggle" id="mantelColorToggles" style="margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-        <span style="font-size:13px;color:var(--fg-dim,#64748b);align-self:center">Color by:</span>
-        <button class="toggleBtn small active" data-mode="pairType" onclick="_drawMantelScatter('pairType')">Pair Relationship</button>
-        <button class="toggleBtn small" data-mode="geoArea" onclick="_drawMantelScatter('geoArea')">Geographic Area</button>
-        <button class="toggleBtn small" data-mode="sharedFamily" onclick="_drawMantelScatter('sharedFamily')">Shared Family</button>
-        <button class="toggleBtn small" data-mode="allFamilies" onclick="_drawMantelScatter('allFamilies')">All Families</button>
-      </div>
-      <div id="mantelScatter" class="chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 10a (Paper Figure 12).</strong> Stratified Mantel scatter plot across 88 languages (3,828 pairs).
-      Toggle views above to explore genealogical tiers, geographic areas, and individual families.
-    </p>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div id="mantelBoxPlot" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 10b.</strong> Distribution of NLLB-200 embedding distances by genealogical and geographic
-      relationship type.
-    </p>
-  </div>
-
-  <hr class="section-divider" />
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 3.5 UNIVERSAL COLEXIFICATION STRUCTURE (Paper §4.5)         -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="sec-results-colex">
-    <h3 id="val-colexification">3.5 Universal Colexification Structure (CLICS&sup3; Across All 5,050 Pairs) <span class="paper-badge">Paper &sect;4.5 &middot; Exp 5 &middot; Fig. 13</span></h3>
-
-    <p>
-      While Section 3.4 tests relationships between languages, our fifth study tests whether fine-grained distances between
-      <em>concepts</em> reflect universal human conceptual associations documented in the CLICS&sup3; database (List et al.,
-      2018; Rzymski et al., 2020) across all C(101, 2) = <strong>5,050 Swadesh concept pairs</strong> (<strong>Paper Figure 13</strong>,
-      <code>fig_colexification.pdf</code>).
-    </p>
-    <p>
-      Concept pairs frequently colexified across <strong>&ge;3 language families</strong> (<em>n</em> = 201, e.g.,
-      <em>bark&ndash;skin, lie&ndash;sleep, man&ndash;person, drink&ndash;eat, earth&ndash;mountain, big&ndash;many</em>) achieve
-      a mean within-language cosine similarity of <strong>0.37 vs. 0.29</strong> for never-colexified pairs (<em>n</em> = 3,258;
-      Mann-Whitney <em>U</em> = 492,477, <em>p</em> = 1.55 &times; 10<sup>&minus;33</sup>, pooled <strong>Cohen's <em>d</em> = 1.43</strong>;
-      continuous Spearman &rho;<sub>s</sub> = 0.13, <em>p</em> = 8.85 &times; 10<sup>&minus;21</sup>).
-    </p>
-    <ul>
-      <li>
-        <strong>Separating Accidental Homophony from Cross-Family Polysemy (List et al., 2018):</strong> Disaggregating across
-        intermediate CLICS&sup3; family tiers reveals a sharp step-function: pairs attested in <strong>only 1 language family
-        (<em>n</em> = 1,241, &mu; = 0.30)</strong>&mdash;which frequently reflect accidental homophony or localized areal
-        contact&mdash;show virtually zero excess similarity over never-colexified pairs (0 families, &mu; = 0.29), whereas
-        similarity jumps sharply at the cross-family threshold of <strong>&ge;3 families (&mu; = 0.37)</strong> and climbs
-        monotonically across <strong>&ge;5 families (<em>n</em> = 63, &mu; = 0.44)</strong> and <strong>&ge;10 families
-        (<em>n</em> = 31, &mu; = 0.48)</strong>.
-      </li>
-      <li>
-        <strong>String-Distinct, Cognate-Excluded, Within-Category &amp; Bare-Word Controls:</strong> Restricting exclusively to
-        languages with strictly distinct word strings (<em>w<sub>a,&ell;</sub> &ne; w<sub>b,&ell;</sub></em>) leaves the effect
-        unchanged (0.37 vs. 0.29, <em>U</em> = 492,111, <em>p</em> = 2.14 &times; 10<sup>&minus;33</sup>, <em>d</em> = 1.41), as
-        does excluding phonetically similar cognate/derived forms with NLD &lt; 0.2 (<em>U</em> = 491,254,
-        <em>p</em> = 3.55 &times; 10<sup>&minus;33</sup>, <em>d</em> = 1.40). Restricting to pairs within the same semantic
-        category (<em>n</em> = 783) nearly triples the continuous rank correlation to <strong>&rho;<sub>s</sub> = 0.32
-        (<em>p</em> = 2.73 &times; 10<sup>&minus;20</sup>, <em>d</em> = 1.26</strong>; within-POS <em>d</em> = 1.20), and
-        evaluating <strong>decontextualized native bare words</strong> yields an even larger effect (<strong><em>d</em> = 1.79</strong>,
-        <em>U</em> = 528,369, <em>p</em> = 9.98 &times; 10<sup>&minus;49</sup>; cross-lingual centroid similarity
-        cos(<strong>&mu;&#770;</strong><sub><em>a</em></sub>, <strong>&mu;&#770;</strong><sub><em>b</em></sub>) <em>d</em> = 1.80
-        carrier, <em>d</em> = 1.71 bare).
-      </li>
-    </ul>
-  </section>
-
-  <div id="colexResults" class="prose">
-    <div class="stat-row" id="colexStats">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-    </div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div id="colexBoxPlot" class="chart chart-short">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 11 (Paper Figure 13).</strong> Cross-lingual cosine similarity for colexified (&ge;3 families)
-      vs. non-colexified (0 families) Swadesh concept pairs across 5,050 pairs.
-    </p>
-  </div>
-
-  <hr class="section-divider" />
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 3.6 DOMAIN-LEVEL GEOMETRY: COLORS & OFFSETS (Paper §4.6)    -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="sec-results-domains">
-    <h3 id="val-color">3.6 Domain-Level Geometry: Berlin &amp; Kay Color Hierarchy &amp; Relational Offsets <span class="paper-badge">Paper &sect;4.6 &middot; Exps 6a&ndash;6b &middot; Figs. 14&ndash;16</span></h3>
-
-    <h4>Experiment 6a: Chromatic Subspace &amp; the Berlin and Kay (1969) Evolutionary Hierarchy <span class="paper-badge">Paper Fig. 14</span></h4>
-    <p>
-      Projecting NLLB-200's cross-lingual centroids for all <strong>11 basic color terms across 135 languages</strong> into PCA
-      space (where PC1&ndash;PC3 capture <strong>52.6% of variance: PC1 = 22.8%, PC2 = 16.3%, PC3 = 13.5%</strong>;
-      <strong>Paper Figure 14</strong>, <code>fig_color_circle.pdf</code>) reveals two striking regularities:
-    </p>
-    <ul>
-      <li>
-        <strong>PC1 Recovers the Berlin &amp; Kay Evolutionary Stage Hierarchy:</strong> From universally lexicalized Stage I
-        (<em>white, black</em>) and Stage II (<em>red</em>), through intermediate Stages III&ndash;VI (<em>yellow, green, blue,
-        brown</em>), to Stage VII derived terms (<em>purple, pink, orange</em>), PC1 correlates with Berlin &amp; Kay stage at
-        <strong>Spearman &rho;<sub>s</sub> = 0.93 (<em>p</em> = 8.48 &times; 10<sup>&minus;5</sup>)</strong> across the 10
-        canonical stage-ordered terms, and at <strong>Pearson <em>r</em> = 0.89 (<em>p</em> = 2.83 &times; 10<sup>&minus;4</sup></strong>;
-        Spearman &rho;<sub>s</sub> = 0.86, <em>p</em> = 6.08 &times; 10<sup>&minus;4</sup>) across all 11 terms with wildcard
-        <em>grey</em> at midpoint stage 5.0 (or <em>r</em> = 0.82, <em>p</em> = 0.002 at stage 7.0). Simultaneously, PC2 (16.3%)
-        separates warm hues (<em>red, orange, yellow</em>) from cool hues (<em>green, blue</em>).
-      </li>
-      <li>
-        <strong>Bare-Word, Word-Length &amp; RHM Resource Controls:</strong> On <strong>decontextualized native bare-word color
-        embeddings</strong>, PC1 (23.8% variance) independently recovers the exact same hierarchy (<strong>&rho;<sub>s</sub> = 0.91,
-        <em>p</em> = 2.18 &times; 10<sup>&minus;4</sup></strong>; 11-term Pearson <em>r</em> = 0.88,
-        <em>p</em> = 4.18 &times; 10<sup>&minus;4</sup>). Partial correlation controlling for cross-lingual word length remains
-        significant in both the carrier frame (<strong><em>r</em><sub>partial</sub> = 0.70, <em>p</em> = 0.017</strong>) and
-        bare-word regimes (<strong><em>r</em><sub>partial</sub> = 0.63, <em>p</em> = 0.038</strong>), and high-resource languages
-        cluster significantly closer to the cross-lingual color centroids than lower-resource languages
-        (<strong>&mu; = 1.42 vs. 2.05, <em>p</em> = 1.65 &times; 10<sup>&minus;8</sup></strong>).
-      </li>
-    </ul>
-  </section>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div class="color-circle-controls" id="colorCircleControls">
-        <div class="color-toggle-row">
-          <span class="map-control-sep">Show:</span>
-          <label class="toggle-label"><input type="checkbox" id="colorShowLangs" checked /> All languages</label>
-          <label class="toggle-label"><input type="checkbox" id="colorShowMean" checked /> Mean centroids</label>
-          <label class="toggle-label"><input type="checkbox" id="colorShowFamilyMeans" /> Family means</label>
-          <label class="toggle-label"><input type="checkbox" id="colorShowLines" /> Lines to centroid</label>
-          <label class="toggle-label"><input type="checkbox" id="colorShowHulls" /> Convex hulls</label>
+  </header>
+
+  <!-- Sticky MacBook-Compare Control Dock -->
+  <div class="compare-dock" id="compare-dock">
+    <div class="compare-dock-inner">
+      <div class="dock-top-row">
+        <div class="dock-controls-group">
+          <span class="dock-label">Columns</span>
+          <div class="segmented" id="cols-toggle">
+            <button type="button" data-cols="2">Compare 2</button>
+            <button type="button" data-cols="3" class="active">Compare 3</button>
+          </div>
+
+          <span class="dock-label" style="margin-left:6px">Layer</span>
+          <div class="segmented" id="layer-mode-toggle">
+            <button type="button" data-layer="peak" class="active" title="Each model's peak conceptual-store block (fair for causal LLMs that unpack late)">Peak Conceptual</button>
+            <button type="button" data-layer="final" title="Final transformer block (100% depth)">Final Block</button>
+          </div>
+
+          <span class="dock-label" style="margin-left:6px">Input</span>
+          <div class="segmented" id="regime-toggle">
+            <button type="button" data-regime="ctx" class="active" title="Word isolated inside uniform carrier frame">Carrier Frame</button>
+            <button type="button" data-regime="bare" title="Decontextualized bare word (content tokens only)">Bare Word</button>
+          </div>
         </div>
-        <div class="color-toggle-row">
-          <span class="map-control-sep">Color by:</span>
-          <button class="toggleBtn small active" id="colorByColor" onclick="setColorCircleMode('color')">Actual Color</button>
-          <button class="toggleBtn small" id="colorByFamily" onclick="setColorCircleMode('family')">Language Family</button>
-          <span style="width:16px"></span>
-          <span class="map-control-sep">Filter family:</span>
-          <select id="colorFamilyFilter">
-            <option value="all">All families</option>
-          </select>
-          <span style="width:16px"></span>
-          <span class="map-control-sep">View:</span>
-          <select id="colorProjection">
-            <option value="pc12">PC1 vs PC2</option>
-            <option value="pc13">PC1 vs PC3</option>
-            <option value="pc23">PC2 vs PC3</option>
-            <option value="3d">3D</option>
-          </select>
+
+        <div class="section-pills">
+          <a href="#scorecard">Specs</a>
+          <a href="#study-1">1. Depth &amp; CSM</a>
+          <a href="#study-2">2. Hierarchy</a>
+          <a href="#study-3">3. Confounds</a>
+          <a href="#study-4">4. ASJP &amp; RHM</a>
+          <a href="#study-5">5. CLICS&sup3;</a>
+          <a href="#study-6">6. Colors &amp; Offsets</a>
         </div>
       </div>
-      <div id="colorCircle" class="chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="colorCircle3D" class="chart" style="display:none">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 12a (Paper Figure 14).</strong> PCA projection of the 11 Berlin &amp; Kay basic color terms
-      across 135 languages (PC1 = 22.8% evolutionary stage axis; PC2 = 16.3% warm vs. cool hue axis). Toggle convex hulls,
-      family means, or 3D projection above.
-    </p>
-  </div>
 
-  <section class="prose">
-    <h4 id="val-color-layers">Layer-Wise Evolution of the Color Subspace (Layers 0&ndash;11)</h4>
-    <p>
-      Tracing the color manifold across all 12 encoder blocks reveals that PC1 alignment with Berlin &amp; Kay evolutionary stage
-      is already detectable at <strong>Layer 0 (|&rho;<sub>s</sub>| = 0.81, <em>p</em> = 0.0046)</strong>, sharpens dramatically
-      during the mid-layer phase transition to reach <strong>|&rho;<sub>s</sub>| = 0.96 (<em>p</em> = 7.69 &times; 10<sup>&minus;6</sup>)
-      by Layer 7</strong>, and stabilizes at &rho;<sub>s</sub> = 0.93 at Layer 11. Scrub through the layers or press
-      <strong>Animate</strong> below to watch the chromatic subspace self-organize.
-    </p>
-  </section>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div class="color-layer-controls" id="colorLayerControls" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:8px">
-        <label style="font-size:13px;font-weight:600;color:var(--fg-dim,#64748b)">Encoder Layer:</label>
-        <input type="range" id="colorLayerSlider" min="0" max="11" value="11" style="width:220px;accent-color:#c45a2c" />
-        <span id="colorLayerLabel" style="font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;min-width:52px">Layer 11</span>
-        <button class="toggleBtn small" id="colorLayerAnimateBtn" onclick="toggleColorLayerAnimation()" style="min-width:90px">&#9654; Animate</button>
-        <label style="font-size:12px;color:var(--fg-dim,#64748b)">
-          Speed:
-          <select id="colorLayerSpeed" style="font-size:12px">
-            <option value="1500">Slow</option>
-            <option value="800" selected>Medium</option>
-            <option value="350">Fast</option>
-          </select>
-        </label>
-      </div>
-      <div id="colorCircleLayers" class="chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 12b.</strong> Layer-wise evolution of Berlin &amp; Kay color representations across Encoder
-      Layers 0&ndash;11 projected into a common PCA plane.
-    </p>
-  </div>
-
-  <section class="prose">
-    <h4 id="val-offset">Experiment 6b: Semantic Offset Invariance, Distance-Controlled Residuals &amp; Doubly-Centered Coupling <span class="paper-badge">Paper &sect;4.6 &middot; Figs. 15&ndash;16</span></h4>
-    <p>
-      Finally, we test second-order relational geometry: do directional difference vectors
-      <strong>d</strong><sub><em>&ell;</em></sub>(<em>a,b</em>) = <strong>e</strong><sub><em>b,&ell;</em></sub> &minus;
-      <strong>e</strong><sub><em>a,&ell;</em></sub> remain consistent across 135 languages (<strong>Paper Figures 15 &amp; 16</strong>,
-      <code>fig_offset_combined.pdf</code> and <code>fig_offset_vector_demo.pdf</code>)? Across 22 primary pairs (15 semantic
-      antonym/gender/kinship pairs and 7 unrelated cross-domain negative controls), raw cosine consistency averages <strong>0.84</strong>
-      (range 0.70 to 0.94, led by <em>fire&rarr;water</em> at 0.94).
-    </p>
-    <p>
-      Crucially, our additive model (Paper Equation 1) exposes a geometric baseline that must be controlled in any cross-lingual
-      analogy test: because subtracting two embeddings from the same language automatically cancels the shared language vector
-      <strong>&ell;&#770;</strong>, raw offset consistency correlates strongly with baseline centroid separation
-      <em>D</em> = ||<strong>&mu;&#770;</strong><sub><em>b</em></sub> &minus; <strong>&mu;&#770;</strong><sub><em>a</em></sub>||<sub>2</sub>
-      (<strong><em>r</em> = 0.84, <em>p</em> = 1.03 &times; 10<sup>&minus;6</sup></strong>; analytical expectation
-      E[<em>S(a,b)</em>] &approx; <em>D</em> / &radic;(<em>D</em>&sup2; + &sigma;<sub>&Delta;&epsilon;</sub>&sup2;)), which
-      mechanically inflates distant cross-domain negative controls (<em>tree&rarr;red, stone&rarr;sleep</em>). Controlling for
-      centroid separation isolates genuine relational alignment across four complementary tests:
-    </p>
-    <ul>
-      <li>
-        <strong>Linear, Leave-One-Out &amp; Nonlinear Concave Residuals:</strong> Relative to the OLS trend on centroid distance,
-        semantic pairs exhibit significantly positive residual consistency (<strong>&mu;<sub>resid</sub> = +0.012</strong>, led
-        by <em>man&rarr;woman, big&rarr;small, fire&rarr;water, sun&rarr;moon, one&rarr;two</em>) while negative controls fall
-        systematically below trend (<strong>&mu;<sub>resid</sub> = &minus;0.025</strong>; Mann-Whitney <em>U</em> = 90,
-        <em>p</em> = 0.003, <strong>Cohen's <em>d</em> = 1.06</strong>). Leave-one-language-out scoring yields identical
-        separation (<em>U</em> = 89, <em>p</em> = 0.004), as does fitting the theoretical concave baseline
-        <em>D</em> / &radic;(<em>D</em>&sup2; + <em>c</em>) in both the carrier frame (<em>U</em> = 83, <em>p</em> = 0.016) and
-        on bare words (<em>U</em> = 96, <em>p</em> = 6.00 &times; 10<sup>&minus;4</sup>).
-      </li>
-      <li>
-        <strong>100% Separation via Doubly-Centered Perturbation Coupling cos(<strong>&epsilon;&#770;</strong><sub><em>a,&ell;</em></sub>, <strong>&epsilon;&#770;</strong><sub><em>b,&ell;</em></sub>):</strong>
-        Directly measuring how strongly language-specific residuals co-rotate after subtracting both <strong>&ell;&#770;</strong>
-        and <strong>&mu;&#770;</strong><sub><em>c</em></sub> achieves <strong>complete 100% separation</strong> between the 15
-        semantic pairs and 7 controls in both the carrier frame (<strong>+0.17 vs. &minus;0.00, <em>U</em> = 105/105,
-        <em>p</em> = 5.86 &times; 10<sup>&minus;6</sup></strong>, led by <em>man&ndash;woman</em> +0.35, <em>I&ndash;we</em>
-        +0.34, <em>die&ndash;kill</em> +0.24, <em>eat&ndash;drink</em> +0.21) and the bare-word regime
-        (<strong>+0.23 vs. &minus;0.01, <em>U</em> = 105/105, <em>p</em> = 5.86 &times; 10<sup>&minus;6</sup></strong>).
-      </li>
-      <li>
-        <strong>Distance- &amp; POS-Matched Negative Controls &amp; RHM Asymmetry:</strong> Against 15 never-colexified negative
-        controls matched on both POS and centroid separation (||<strong>&mu;&#770;</strong><sub><em>b</em></sub> &minus;
-        <strong>&mu;&#770;</strong><sub><em>a</em></sub>||<sub>2</sub> = 10.18 vs. 10.74, <em>p</em> = 0.30), semantic pairs
-        achieve significantly higher raw consistency (0.82 vs. 0.78, <em>U</em> = 154, <em>p</em> = 0.045), residual consistency
-        (<em>U</em> = 211, <em>p</em> = 3.55 &times; 10<sup>&minus;5</sup>), and perturbation coupling (<em>U</em> = 225/225,
-        <em>p</em> = 1.70 &times; 10<sup>&minus;6</sup>). Across languages, high-resource languages align more tightly with
-        cross-lingual centroid offsets than lower-resource languages (<strong>0.89 vs. 0.80, <em>U</em> = 3,101,
-        <em>p</em> = 3.63 &times; 10<sup>&minus;9</sup></strong>).
-      </li>
-    </ul>
-  </section>
-
-  <div id="offsetStats" class="prose">
-    <div class="stat-row" id="offsetStatBadges">
-      <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-    </div>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner figure-row">
-      <div id="offsetDemoPCA" class="chart vector-offset-panel">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-      <div id="offsetDemoQuiver" class="chart vector-offset-panel">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 13a (Paper Figure 16).</strong> <em>Left:</em> Joint PCA of concept embeddings across all 15
-      semantic offset pairs (29 unique concepts) and 135 languages. <em>Right:</em> The 15 offset vectors translated to a common
-      origin, illustrating directional bundling around each relational axis.
-    </p>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div id="offsetDemoBar" class="chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
-      </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 13b (Paper Figure 15a).</strong> Cross-lingual consistency across all 22 offset pairs (15
-      semantic pairs and 7 negative controls).
-    </p>
-  </div>
-
-  <div class="figure">
-    <div class="figure-inner">
-      <div id="offsetChart" class="chart">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
+      <!-- Model Dropdown Columns -->
+      <div class="selector-grid cols-3" id="selector-grid">
+        <!-- Populated dynamically from docs/data/models_manifest.json -->
       </div>
     </div>
   </div>
 
-  <div class="figure">
-    <div class="figure-inner">
-      <div id="offsetFamilyHeatmap" class="chart chart-heatmap-tall">
-        <div class="loading-placeholder"><span class="spinner"></span> Loading&hellip;</div>
+  <!-- Main Content -->
+  <main class="main-wrap">
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- HERO MODEL CARDS + MACBOOK-COMPARE SCORECARD               -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="spec-section" id="scorecard">
+      <div class="model-hero-cards cols-3" id="model-hero-cards">
+        <div class="loading-banner">Loading model manifest…</div>
       </div>
-    </div>
-    <p class="figure-caption">
-      <strong>Interactive Figure 13c.</strong> Per-family breakdown of semantic offset invariance across all 19 language families.
-    </p>
-  </div>
 
-  <hr class="section-divider" />
+      <div class="compare-table-card" id="compare-scorecard-table"></div>
 
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 4. DISCUSSION & CONCLUSION (Paper §5–§6)                    -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section class="prose" id="discussion">
-    <h2>4. Discussion, Neurocognitive Parallels &amp; Conclusion <span class="paper-badge">Paper &sect;5&ndash;&sect;6</span></h2>
+      <div class="chart-card" style="margin-top:24px">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">All-Model Mechanistic Fingerprint</div>
+            <div class="chart-card-sub">Every evaluated model plotted across all six benchmark pillars simultaneously (toggles with Peak vs. Final layer).</div>
+          </div>
+        </div>
+        <div id="plot-all-models-radar" class="plot-box short"></div>
+      </div>
+    </section>
 
-    <p>
-      Taken together, these six experiments demonstrate that NLLB-200's shared encoder organizes multilingual lexical meaning
-      through an approximately additive architecture,
-      <strong>e</strong><sub><em>c,&ell;</em></sub> = <strong>e&#772;</strong> + <strong>&mu;&#770;</strong><sub><em>c</em></sub> +
-      <strong>&ell;&#770;</strong> + <strong>&epsilon;&#770;</strong><sub><em>c,&ell;</em></sub>, in which a low-dimensional
-      language-identity shift <strong>&ell;&#770;</strong> (PR = 13.3 on bare words) is superimposed onto a nearly three-times
-      higher-dimensional conceptual manifold <strong>&mu;&#770;</strong><sub><em>c</em></sub> (PR = 38.7; generalizing Chang et
-      al., 2022). Subtracting per-language mean vectors increases concept separability by <strong>2.14&times; on native bare
-      words</strong> (1.15 &rarr; 2.46; 2.27&times; across strictly disjoint scripts) and by <strong>1.19&times; in the shared
-      carrier frame</strong> (2.25 &rarr; 2.69).
-    </p>
-
-    <h3>Neurocognitive &amp; Psycholinguistic Parallels (Paper &sect;5.1&ndash;&sect;5.2)</h3>
-    <ul>
-      <li>
-        <strong>Fronto-Temporal Core Language Network vs. ATL Conceptual Hub:</strong> NLLB-200's layer-wise hierarchy offers a
-        functional parallel to the division of labor in the human brain between the left-lateralized fronto-temporal core
-        language network (which processes lexical-syntactic structure across languages; Malik-Moraleda et al., 2022) and the
-        bilateral amodal anterior temporal lobe (ATL) conceptual hub (Correia et al., 2014; Lambon Ralph et al., 2017), which is
-        mirrored by the emergence of language-invariant conceptual centroids in Layers 6&ndash;10 before morphosyntactic features
-        are unpacked for decoding at Layer 11.
-      </li>
-      <li>
-        <strong>Two-Level Bilingual Cortical Language Tuning (Chen et al., 2025):</strong> Our decomposition into a global
-        language vector <strong>&ell;&#770;</strong> plus a structured interaction residual
-        <strong>&epsilon;&#770;</strong><sub><em>c,&ell;</em></sub> (which exhibits 100% positive semantic pair co-rotation,
-        +0.17 carrier / +0.23 bare vs. 0.00 controls) provides a direct mathematical analogue to recent bilingual fMRI evidence
-        showing that cortical voxel tuning combines a global language-indicator shift with semantic-cluster-specific language
-        tuning modulations (Chen et al., 2025).
-      </li>
-      <li>
-        <strong>Revised Hierarchical Model (RHM) Training-Resource Asymmetry (Kroll &amp; Stewart, 1994):</strong> Just as L1
-        lexical representations maintain stronger, more direct links to the conceptual store than lower-proficiency L2 forms in
-        the RHM, NLLB-200 embeds high-resource languages (<em>n</em> = 40) significantly closer to the shared cross-lingual
-        conceptual manifold than lower-resource languages (<em>n</em> = 95) across Swadesh distances (0.24 vs. 0.30,
-        <em>p</em> = 2.80 &times; 10<sup>&minus;9</sup>), color centroids (1.42 vs. 2.05, <em>p</em> = 1.65 &times; 10<sup>&minus;8</sup>),
-        and relational offsets (0.89 vs. 0.80, <em>p</em> = 3.63 &times; 10<sup>&minus;9</sup>).
-      </li>
-    </ul>
-
-    <h3>Four Methodological Lessons for Probing Multilingual Models (Paper &sect;5.2&ndash;&sect;5.3)</h3>
-    <ol>
-      <li><strong>Pair Shared Carrier Frames with Decontextualized Bare Words:</strong> Shared context tokens reduce language-offset variance from 25.7% to 3.8% and shift absolute convergence upward by &Delta;&mu; = +0.128 while attenuating global language-distance correlations (&rho;<sub>s</sub> = 0.13 vs. 0.24 on bare words).</li>
-      <li><strong>Control for Loanwords and Isolate Zipfian Subword Compactness:</strong> Modern international borrowings carry double the orthographic overlap of core vocabulary (0.26 vs. 0.13), while core Swadesh concrete nouns achieve higher convergence than non-loanword concrete nouns (<em>d</em> = 0.54&ndash;0.69) through Zipfian brevity and SentencePiece subword compactness (<em>p</em> = 7.43 &times; 10<sup>&minus;7</sup>).</li>
-      <li><strong>Stratify Phylogenetic and Colexification Benchmarks by Horizon &amp; Family Threshold:</strong> Global Mantel tests are attenuated by cross-family lexical saturation across 81.8% of pairs (&rho;<sub>s</sub> = 0.04 vs. within-subfamily NLD 0.65 / LDND 0.67), while CLICS&sup3; requires &ge;3 language families (0.37) to separate recurrent polysemy from single-family accidental homophony (0.30 vs. 0.29 baseline).</li>
-      <li><strong>Control for Centroid Separation in Relational Analogy Tests:</strong> Subtracting two vectors in the same language cancels <strong>&ell;&#770;</strong>, coupling raw cosine consistency to centroid distance ||<strong>&mu;&#770;</strong><sub><em>b</em></sub> &minus; <strong>&mu;&#770;</strong><sub><em>a</em></sub>||<sub>2</sub> (<em>r</em> = 0.84); distance-controlled residuals (<em>d</em> = 1.06) and doubly-centered perturbation coupling (<em>p</em> = 5.86 &times; 10<sup>&minus;6</sup>) are essential to isolate true relational structure.</li>
-    </ol>
-  </section>
-
-  <hr class="section-divider" />
-
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- 5. INTERACTIVE EXPLORER                                     -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <section id="explorer">
-    <div class="explorer">
-      <h2>5. Interactive Concept Explorer</h2>
-      <p class="desc">
-        Explore any concept's cross-lingual geometry in real time. Enter a word,
-        select target languages, and see how NLLB-200 represents it across language families.
-      </p>
-      <div class="explorer-controls">
-        <label>
-          Concept
-          <input id="explorerConcept" value="fire" />
-        </label>
-        <label>
-          Source language
-          <input id="explorerSourceLang" value="eng_Latn" />
-        </label>
-        <label>
-          Context template
-          <input id="explorerTemplate" value="I saw a {word} near the river." />
-        </label>
-        <div class="full-span" style="display:flex;gap:12px;align-items:end">
-          <button class="explorer-btn" id="explorerRunBtn" onclick="runExplorer()">
-            Analyze Concept
-          </button>
-          <span id="explorerStatus" style="font-size:0.88rem;color:var(--fg-dim)"></span>
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- STUDY 1: ADDITIVE GEOMETRY & LAYERWISE EMERGENCE           -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="study-section" id="study-1">
+      <div class="study-header">
+        <div>
+          <div class="study-eyebrow">Study 1 &middot; Representation Geometry &amp; Depth</div>
+          <h2>Additive Language-Shift Geometry &amp; Layerwise Emergence</h2>
+          <p class="study-lead">
+            Does every multilingual architecture decompose embeddings into a low-dimensional additive language shift
+            (<strong>&ell;&#770;</strong>) plus an orthogonal, high-dimensional conceptual manifold (<strong>&mu;&#770;</strong><sub><em>c</em></sub>)?
+            Aligning every model onto normalized depth <code>0% &rarr; 100%</code> contrasts monotonic NMT encoder consolidation
+            against middle-layer conceptual hubs and late-layer unpacking in causal decoder LLMs.
+          </p>
         </div>
       </div>
-      <div id="explorerTranslations" class="translation-grid" style="display:none"></div>
-      <div id="explorerScatter" class="chart" style="display:none"></div>
-      <div id="explorerSimilarity" class="chart" style="display:none"></div>
-    </div>
-  </section>
 
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <!-- FOOTER                                                      -->
-  <!-- ════════════════════════════════════════════════════════════ -->
-  <footer class="article-footer">
-    <p>
-      <strong>InterpretCognates</strong> &mdash; Companion interactive platform for
-      <em>&ldquo;Universal Conceptual Structure in Neural Translation: Probing NLLB-200's Multilingual Geometry&rdquo;</em>
-      by Kyle Mathewson (University of Alberta). Built on Meta's NLLB-200 (600M distilled).
-      <a href="https://github.com/kylemath/InterpretCognates" target="_blank" rel="noopener">Code, pre-computed tensors, and automated LaTeX macro pipeline on GitHub</a>.
-    </p>
-    <p style="margin-top:8px">
-      <span style="color:var(--fg-dim)">Live custom concept probing in Section 5 requires the local FastAPI + PyTorch backend; all pre-computed visualizations in Sections 1&ndash;4 run natively in the browser.</span>
-    </p>
+      <!-- 1A: Normalized-depth layerwise overlay -->
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">1A. Layerwise Trajectory Across Normalized Network Depth (0% &rarr; 100%)</div>
+            <div class="chart-card-sub">39-language core subset evaluated across every transformer block. Diamonds mark each model's Peak CSM layer.</div>
+          </div>
+          <div class="chart-toolbar">
+            <select id="lw-metric-select">
+              <option value="csm_centered_ratio">Centered CSM (Carrier)</option>
+              <option value="bare_csm_centered_ratio">Centered CSM (Bare Word)</option>
+              <option value="csm_raw_ratio">Raw CSM (Carrier)</option>
+              <option value="convergence_mean">Mean Cross-Lingual Convergence</option>
+              <option value="ss_concept_pct">Concept Variance Share (SS%)</option>
+              <option value="ss_lang_pct">Language Shift Share (SS%)</option>
+              <option value="pr_concept">Conceptual Dimensionality (PR)</option>
+              <option value="pr_lang">Language-Shift Dimensionality (PR)</option>
+              <option value="pos_pronouns">POS Trajectory: Pronouns</option>
+              <option value="pos_body">POS Trajectory: Body Parts</option>
+            </select>
+          </div>
+        </div>
+        <div id="plot-layerwise-overlay" class="plot-box"></div>
+      </div>
+
+      <!-- 1B: Variance decomposition + Participation Ratio + CSM Gain -->
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">1B. Two-Way Concept &times; Language Variance Partition &amp; Participation Ratio</div>
+            <div class="chart-card-sub">Left: exact Sum-of-Squares shares (Concept vs. Language vs. Interaction Residual). Right: eigenvalue Participation Ratio separating low-dim language shifts from high-dim conceptual manifolds.</div>
+          </div>
+        </div>
+        <div class="side-by-side cols-2">
+          <div class="model-pane">
+            <div class="model-pane-header"><span class="model-pane-title">Two-Way ANOVA Variance Share (%)</span></div>
+            <div id="plot-ss-partition" class="plot-box short"></div>
+          </div>
+          <div class="model-pane">
+            <div class="model-pane-header"><span class="model-pane-title">Effective Dimensionality (Participation Ratio)</span></div>
+            <div id="plot-pr-compare" class="plot-box short"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C: Side-by-side 3D "water" manifold -->
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">1C. Single-Concept 3D Manifold (&ldquo;water&rdquo; across 30 typologically diverse languages)</div>
+            <div class="chart-card-sub">Interactive 3D PCA colored by language family. Drag to rotate each model's geometry side-by-side.</div>
+          </div>
+        </div>
+        <div class="side-by-side cols-3" id="grid-water-3d"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- STUDY 2: CONVERGENCE HIERARCHY & ISOTROPY                  -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="study-section" id="study-2">
+      <div class="study-header">
+        <div>
+          <div class="study-eyebrow">Study 2 &middot; Semantic Hierarchy &amp; Isotropy</div>
+          <h2>Swadesh Convergence Hierarchy, Cross-Model Agreement &amp; ABTT Sensitivity</h2>
+          <p class="study-lead">
+            Do completely different architectures agree on <em>which</em> human concepts are most universally aligned across 135 languages,
+            and does the semantic category hierarchy survive All-but-the-Top (ABTT) isotropy correction?
+          </p>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">2A. Semantic Category Convergence Profile (ABTT k = 3)</div>
+            <div class="chart-card-sub">Mean cross-lingual cosine similarity across the 8 Swadesh domains (toggle Z-scored to compare relative rank shapes independent of baseline cosine offset).</div>
+          </div>
+          <div class="chart-toolbar">
+            <div class="segmented" id="cat-norm-toggle">
+              <button type="button" data-norm="raw" class="active">Raw Cosine</button>
+              <button type="button" data-norm="z">Z-Scored</button>
+            </div>
+          </div>
+        </div>
+        <div id="plot-category-compare" class="plot-box short"></div>
+      </div>
+
+      <div class="side-by-side cols-2" style="margin-bottom:22px">
+        <div class="chart-card" style="margin-bottom:0">
+          <div class="chart-card-head">
+            <div>
+              <div class="chart-card-title">2B. Head-to-Head Concept Agreement (Model 1 vs. Model 2)</div>
+              <div class="chart-card-sub" id="concept-scatter-sub">101 Swadesh concepts colored by domain.</div>
+            </div>
+          </div>
+          <div id="plot-concept-head2head" class="plot-box"></div>
+        </div>
+
+        <div class="chart-card" style="margin-bottom:0">
+          <div class="chart-card-head">
+            <div>
+              <div class="chart-card-title">2C. ABTT Isotropy Sweep (k &isin; {0, 1, 3, 5, 10})</div>
+              <div class="chart-card-sub">Mean convergence &amp; Spearman rank stability vs. reference k = 3.</div>
+            </div>
+          </div>
+          <div id="plot-abtt-compare" class="plot-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- STUDY 3: SURFACE CONFOUNDS & ZIPFIAN SUBWORD MEDIATION     -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="study-section" id="study-3">
+      <div class="study-header">
+        <div>
+          <div class="study-eyebrow">Study 3 &middot; Confounds &amp; Tokenization</div>
+          <h2>Surface-Form Confounds vs. Semantic Category &amp; Zipfian Subword Mediation</h2>
+          <p class="study-lead">
+            Comparing how much cross-lingual convergence is driven by semantic category (&eta;&sup2;) versus orthographic/phonetic
+            string overlap or tokenizer fertility (<em>R</em>&sup2;)—and whether POS-matched Swadesh core nouns outperform controlled
+            non-Swadesh concrete nouns before and after controlling for subword compactness.
+          </p>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">3A. Variance Explained: Semantics vs. Surface Form &amp; Tokenization</div>
+            <div class="chart-card-sub">Higher Semantic &eta;&sup2; relative to Orthographic/Phonetic R&sup2; indicates deeper language-agnostic abstraction.</div>
+          </div>
+        </div>
+        <div id="plot-confound-r2" class="plot-box short"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">3B. POS-Matched Swadesh vs. Controlled Non-Swadesh Concrete Nouns (ABTT k = 3)</div>
+            <div class="chart-card-sub">Side-by-side distributions (52 Swadesh concrete nouns vs. 60 controlled non-loanword concrete nouns) with Zipfian fertility ANCOVA readouts.</div>
+          </div>
+        </div>
+        <div class="side-by-side cols-3" id="grid-swadesh-ctrl"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- STUDY 4: PHYLOGENY (ASJP NLD & LDND) & RHM                 -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="study-section" id="study-4">
+      <div class="study-header">
+        <div>
+          <div class="study-eyebrow">Study 4 &middot; Historical Linguistics &amp; Resource Asymmetry</div>
+          <h2>Genealogical Structure (ASJP v20 NLD &amp; LDND) &amp; RHM Resource Tiers</h2>
+          <p class="study-lead">
+            Does each model's 135-language embedding geometry recover real historical linguistic divergence within subfamilies
+            (even across completely disjoint scripts), and how strongly do high-resource vs. lower-resource languages separate?
+          </p>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">4A. Stratified ASJP Phonetic Distance vs. Embedding Distance</div>
+            <div class="chart-card-sub">Blue: same-subfamily pairs; Amber: cross-branch Indo-European; Grey: unrelated families.</div>
+          </div>
+        </div>
+        <div class="side-by-side cols-3" id="grid-asjp-scatter"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">4B. Language Space Geometry (2D MDS / Phylogenetic Dendrogram) &amp; RHM Tiers</div>
+            <div class="chart-card-sub">Switch between 2D classical MDS of all 135 languages and UPGMA hierarchical clustering dendrograms.</div>
+          </div>
+          <div class="chart-toolbar">
+            <div class="segmented" id="phylo-view-toggle">
+              <button type="button" data-view="mds" class="active">2D MDS Map</button>
+              <button type="button" data-view="dendro">UPGMA Dendrogram</button>
+            </div>
+          </div>
+        </div>
+        <div class="side-by-side cols-3" id="grid-phylo-map"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- STUDY 5: UNIVERSAL COLEXIFICATION (CLICS3)                 -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="study-section" id="study-5">
+      <div class="study-header">
+        <div>
+          <div class="study-eyebrow">Study 5 &middot; Lexical Typology</div>
+          <h2>Universal Colexification Structure (CLICS&sup3; across 5,050 Concept Pairs)</h2>
+          <p class="study-lead">
+            Concept pairs frequently expressed by a single word across unrelated human language families (e.g., <em>bark&ndash;skin</em>,
+            <em>fire&ndash;burn</em>, <em>hand&ndash;arm</em>) sit dramatically closer in conceptual space—even across languages that
+            lexicalize them with completely unrelated strings.
+          </p>
+        </div>
+      </div>
+
+      <div class="side-by-side cols-2" style="margin-bottom:22px">
+        <div class="chart-card" style="margin-bottom:0">
+          <div class="chart-card-head">
+            <div>
+              <div class="chart-card-title">5A. Monotonic Polysemy Gradient Across CLICS&sup3; Family Tiers</div>
+              <div class="chart-card-sub">Mean similarity for 0, 1 (homophony), &ge;3, &ge;5, and &ge;10 attesting families.</div>
+            </div>
+            <div class="chart-toolbar">
+              <div class="segmented" id="colex-norm-toggle">
+                <button type="button" data-norm="delta" class="active">&Delta; vs. 0-Fam</button>
+                <button type="button" data-norm="raw">Raw Cosine</button>
+              </div>
+            </div>
+          </div>
+          <div id="plot-colex-tiers" class="plot-box short"></div>
+        </div>
+
+        <div class="chart-card" style="margin-bottom:0">
+          <div class="chart-card-head">
+            <div>
+              <div class="chart-card-title">5B. Control Robustness (Cohen's d across 7 Controls)</div>
+              <div class="chart-card-sub">All pairs, string-distinct, cognate-excluded, within-category, same-POS, bare-word, &amp; centroids.</div>
+            </div>
+          </div>
+          <div id="plot-colex-controls" class="plot-box short"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- STUDY 6: BERLIN & KAY COLOR CIRCLE & RELATIONAL OFFSETS    -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="study-section" id="study-6">
+      <div class="study-header">
+        <div>
+          <div class="study-eyebrow">Study 6 &middot; Domain Geometry &amp; Relational Structure</div>
+          <h2>Berlin &amp; Kay Color Evolution &amp; Doubly-Centered Relational Offsets</h2>
+          <p class="study-lead">
+            Scrub the synchronized depth slider to watch the 11 basic color terms self-organize along Berlin &amp; Kay's (1969)
+            evolutionary hierarchy across all selected models simultaneously, then compare relational vector parallelism and
+            doubly-centered perturbation coupling cos(<strong>&epsilon;&#770;</strong><sub><em>a,&ell;</em></sub>, <strong>&epsilon;&#770;</strong><sub><em>b,&ell;</em></sub>).
+          </p>
+        </div>
+      </div>
+
+      <!-- 6A: Synchronized Color Circle 3D -->
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">6A. Synchronized Layer-by-Layer Berlin &amp; Kay 3D Color Manifold</div>
+            <div class="chart-card-sub">One depth slider drives every model pane in lockstep. Live PC1 Berlin &amp; Kay Spearman |&rho;<sub>s</sub>| shown per model.</div>
+          </div>
+          <div class="chart-toolbar">
+            <button type="button" class="pill-btn" id="color-play-btn">&#9654; Animate Depth</button>
+          </div>
+        </div>
+
+        <div class="sync-slider-bar">
+          <span class="dock-label">Normalized Depth</span>
+          <input type="range" id="color-depth-slider" min="0" max="100" step="5" value="100" />
+          <span class="slider-readout" id="color-depth-readout">Depth 100%</span>
+        </div>
+
+        <div class="side-by-side cols-3" id="grid-color-3d"></div>
+      </div>
+
+      <!-- 6B: Relational Offsets & Perturbation Coupling -->
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-card-title">6B. Relational Offset Invariance &amp; Doubly-Centered Perturbation Coupling</div>
+            <div class="chart-card-sub">Top: consistency S(a, b) vs. centroid distance D (semantic pairs in blue/solid vs. negative controls in grey/X). Bottom: perturbation coupling separating semantic pairs from unrelated controls.</div>
+          </div>
+        </div>
+        <div class="side-by-side cols-3" id="grid-offset-scatter"></div>
+        <div style="margin-top:16px">
+          <div id="plot-coupling-compare" class="plot-box short"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Python Package Quickstart Callout -->
+    <section class="pkg-callout">
+      <div>
+        <h3>Add Any Hugging Face Model in One Command</h3>
+        <p>
+          <code>interpretcognates</code> is a model-agnostic Python package supporting Seq2Seq NMT encoders,
+          bidirectional contrastive/MLM encoders, and causal decoder LLMs. Plug in any Hugging Face checkpoint
+          or your own multilingual CSV wordlist—the CLI automatically sweeps every layer, identifies the peak conceptual
+          block, computes all six benchmarks and controls with zero hardcoded numbers, and registers the model directly
+          into this comparison interface.
+        </p>
+      </div>
+      <pre>pip install -e .
+
+# Probe any Hugging Face model &amp; update this dashboard
+interpretcognates run \
+  --model Qwen/Qwen3-8B \
+  --update-manifest
+
+# Or probe your own custom multilingual CSV
+interpretcognates probe --model BAAI/bge-m3 --csv my_stimuli.csv</pre>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>InterpretCognates v3 &middot; MIT License &middot; Kyle E. Mathewson, University of Alberta</span>
+    <span>
+      <a href="v2.html">v2 Single-Model Essay</a> &middot;
+      <a href="https://arxiv.org/abs/2603.02258" target="_blank" rel="noopener">arXiv:2603.02258</a> &middot;
+      <a href="https://doi.org/10.5281/zenodo.23898624" target="_blank" rel="noopener">Zenodo Archive</a>
+    </span>
   </footer>
 
-</article>
-
-<script src="blog.js"></script>
+  <script src="compare.js"></script>
 </body>
 </html>

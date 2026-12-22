@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interpretcognates"
+version = "3.0.0"
+description = "Model-agnostic mechanistic interpretability toolkit for probing universal conceptual geometry across multilingual neural networks."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Kyle E. Mathewson", email = "kyle.mathewson@ualberta.ca"},
+]
+requires-python = ">=3.9"
+keywords = [
+    "mechanistic-interpretability",
+    "multilingual-nlp",
+    "representation-geometry",
+    "psycholinguistics",
+    "lexical-typology",
+    "swadesh",
+    "transformers",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "torch>=2.1",
+    "transformers>=4.45",
+    "sentencepiece>=0.1.99",
+    "safetensors>=0.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+web = ["fastapi>=0.110", "uvicorn>=0.27"]
+
+[project.scripts]
+interpretcognates = "interpretcognates.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

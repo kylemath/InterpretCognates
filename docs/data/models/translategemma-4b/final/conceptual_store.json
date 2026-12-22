@@ -1,0 +1,69 @@
+{
+  "raw_ratio": 0.12367368640359695,
+  "centered_ratio": 1.059824024662264,
+  "improvement_factor": 8.569519155462322,
+  "raw_mean_within": 0.7020333659303414,
+  "raw_mean_between": 0.08682305434293067,
+  "centered_mean_within": 0.9514711893220797,
+  "centered_mean_between": 1.0083920252175176,
+  "raw_ci_95": [
+    0.11494461394159536,
+    0.13294896236413953
+  ],
+  "centered_ci_95": [
+    1.0495698264278894,
+    1.067202863336368
+  ],
+  "global_centered_ratio": 1.0398527046705144,
+  "permutation_null_ratio": 1.0114981070682594,
+  "cross_script_raw_ratio": 0.10427336385575177,
+  "cross_script_centered_ratio": 1.0741540102743605,
+  "cross_script_improvement_factor": 10.301326921420783,
+  "variance_decomposition": {
+    "ss_concept_pct": 2.9210383546092937,
+    "ss_lang_pct": 38.7689968757667,
+    "ss_resid_pct": 58.30996476962402,
+    "ss_total": 165783831.82051805,
+    "pr_lang": 5.293026297188829,
+    "pr_lang_top10_pct": 85.19457542052412,
+    "pr_concept": 29.773405903141853,
+    "pr_concept_top10_pct": 44.160056076327656
+  },
+  "num_concepts": 101,
+  "num_languages": 135,
+  "layer": 33,
+  "bare_word": {
+    "raw_ratio": 0.16101007290013308,
+    "centered_ratio": 1.056882812091555,
+    "improvement_factor": 6.564078837148837,
+    "raw_mean_within": 0.7326198723922613,
+    "raw_mean_between": 0.1179591790619642,
+    "centered_mean_within": 0.9452974277885117,
+    "centered_mean_between": 0.9990686037440358,
+    "raw_ci_95": [
+      0.14126154042657377,
+      0.18196538957288758
+    ],
+    "centered_ci_95": [
+      1.025331672169146,
+      1.0788492972016512
+    ],
+    "global_centered_ratio": 1.0469831900927191,
+    "permutation_null_ratio": 1.012562704092571,
+    "cross_script_raw_ratio": 0.1458408593669867,
+    "cross_script_centered_ratio": 1.0568163590242794,
+    "cross_script_improvement_factor": 7.246366783707432,
+    "variance_decomposition": {
+      "ss_concept_pct": 4.230156747173107,
+      "ss_lang_pct": 35.78944709770354,
+      "ss_resid_pct": 59.98039615512336,
+      "ss_total": 200006911.3450403,
+      "pr_lang": 5.023694479183326,
+      "pr_lang_top10_pct": 85.80135381181262,
+      "pr_concept": 3.138529411280416,
+      "pr_concept_top10_pct": 73.5968693468396
+    },
+    "num_concepts": 101,
+    "num_languages": 135
+  }
+}

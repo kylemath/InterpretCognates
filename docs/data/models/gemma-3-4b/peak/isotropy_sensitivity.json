@@ -1,0 +1,3095 @@
+{
+  "method": "isotropy_sensitivity_analysis",
+  "k_values": [
+    0,
+    1,
+    3,
+    5,
+    10
+  ],
+  "reference_k": 3,
+  "results": [
+    {
+      "k": 0,
+      "rankings": [
+        {
+          "concept": "rain",
+          "mean_similarity": 0.9704477198140632,
+          "std": 0.008676343629136022,
+          "n_languages": 135
+        },
+        {
+          "concept": "cloud",
+          "mean_similarity": 0.9697380860291076,
+          "std": 0.008685843885791952,
+          "n_languages": 135
+        },
+        {
+          "concept": "knee",
+          "mean_similarity": 0.9692010971779682,
+          "std": 0.008877212809865411,
+          "n_languages": 135
+        },
+        {
+          "concept": "bark",
+          "mean_similarity": 0.969046007715481,
+          "std": 0.007885293437061552,
+          "n_languages": 135
+        },
+        {
+          "concept": "bird",
+          "mean_similarity": 0.9689687185028254,
+          "std": 0.010055551964341278,
+          "n_languages": 135
+        },
+        {
+          "concept": "tail",
+          "mean_similarity": 0.9688336535693984,
+          "std": 0.008508405133633578,
+          "n_languages": 135
+        },
+        {
+          "concept": "swim",
+          "mean_similarity": 0.9688174614995527,
+          "std": 0.008670383843212125,
+          "n_languages": 135
+        },
+        {
+          "concept": "claw",
+          "mean_similarity": 0.9688020623273538,
+          "std": 0.00969804802275636,
+          "n_languages": 135
+        },
+        {
+          "concept": "woman",
+          "mean_similarity": 0.968690868246652,
+          "std": 0.009969953074868625,
+          "n_languages": 135
+        },
+        {
+          "concept": "sit",
+          "mean_similarity": 0.9685872125646805,
+          "std": 0.007635526014882452,
+          "n_languages": 135
+        },
+        {
+          "concept": "star",
+          "mean_similarity": 0.9684496767205304,
+          "std": 0.009228061162103304,
+          "n_languages": 135
+        },
+        {
+          "concept": "small",
+          "mean_similarity": 0.9684456551382701,
+          "std": 0.008402528352394715,
+          "n_languages": 135
+        },
+        {
+          "concept": "black",
+          "mean_similarity": 0.968356605395444,
+          "std": 0.009081762192093515,
+          "n_languages": 135
+        },
+        {
+          "concept": "feather",
+          "mean_similarity": 0.9683329303572761,
+          "std": 0.009151521553921255,
+          "n_languages": 135
+        },
+        {
+          "concept": "egg",
+          "mean_similarity": 0.9682625825485666,
+          "std": 0.009830859613174979,
+          "n_languages": 135
+        },
+        {
+          "concept": "liver",
+          "mean_similarity": 0.9681914978108226,
+          "std": 0.008644381249389986,
+          "n_languages": 135
+        },
+        {
+          "concept": "yellow",
+          "mean_similarity": 0.9681527518332046,
+          "std": 0.008680733292676043,
+          "n_languages": 135
+        },
+        {
+          "concept": "red",
+          "mean_similarity": 0.9681276310111802,
+          "std": 0.01034394041470647,
+          "n_languages": 135
+        },
+        {
+          "concept": "lie",
+          "mean_similarity": 0.9681093820332544,
+          "std": 0.008094422176283941,
+          "n_languages": 135
+        },
+        {
+          "concept": "ear",
+          "mean_similarity": 0.968108346839889,
+          "std": 0.008978154604007063,
+          "n_languages": 135
+        },
+        {
+          "concept": "mountain",
+          "mean_similarity": 0.9679679519876382,
+          "std": 0.010121460425014512,
+          "n_languages": 135
+        },
+        {
+          "concept": "man",
+          "mean_similarity": 0.9678652958128288,
+          "std": 0.009931592046260249,
+          "n_languages": 135
+        },
+        {
+          "concept": "burn",
+          "mean_similarity": 0.9677738256191887,
+          "std": 0.008467824103053885,
+          "n_languages": 135
+        },
+        {
+          "concept": "breast",
+          "mean_similarity": 0.9677064219527759,
+          "std": 0.008680832379879891,
+          "n_languages": 135
+        },
+        {
+          "concept": "fish",
+          "mean_similarity": 0.9676881312652644,
+          "std": 0.009587050600710622,
+          "n_languages": 135
+        },
+        {
+          "concept": "fly",
+          "mean_similarity": 0.9676027077095023,
+          "std": 0.008744464534128193,
+          "n_languages": 135
+        },
+        {
+          "concept": "green",
+          "mean_similarity": 0.9675640710442781,
+          "std": 0.009717465823466347,
+          "n_languages": 135
+        },
+        {
+          "concept": "grease",
+          "mean_similarity": 0.9674949057235421,
+          "std": 0.009248347182039244,
+          "n_languages": 135
+        },
+        {
+          "concept": "smoke",
+          "mean_similarity": 0.9674724213833381,
+          "std": 0.009068157042110838,
+          "n_languages": 135
+        },
+        {
+          "concept": "kill",
+          "mean_similarity": 0.9674299095290831,
+          "std": 0.009127723932035571,
+          "n_languages": 135
+        },
+        {
+          "concept": "bite",
+          "mean_similarity": 0.9673574649692642,
+          "std": 0.00877475838243402,
+          "n_languages": 135
+        },
+        {
+          "concept": "heart",
+          "mean_similarity": 0.9673487977038431,
+          "std": 0.010591093135500497,
+          "n_languages": 135
+        },
+        {
+          "concept": "sleep",
+          "mean_similarity": 0.9670391750887485,
+          "std": 0.008980918117741012,
+          "n_languages": 135
+        },
+        {
+          "concept": "seed",
+          "mean_similarity": 0.9670161591311246,
+          "std": 0.008582682488764537,
+          "n_languages": 135
+        },
+        {
+          "concept": "tree",
+          "mean_similarity": 0.9669276868605348,
+          "std": 0.009783362129460111,
+          "n_languages": 135
+        },
+        {
+          "concept": "water",
+          "mean_similarity": 0.966829009692195,
+          "std": 0.00812934616985894,
+          "n_languages": 135
+        },
+        {
+          "concept": "sand",
+          "mean_similarity": 0.9668050592576563,
+          "std": 0.009785846948764977,
+          "n_languages": 135
+        },
+        {
+          "concept": "root",
+          "mean_similarity": 0.9667196193540332,
+          "std": 0.009106029970347384,
+          "n_languages": 135
+        },
+        {
+          "concept": "stone",
+          "mean_similarity": 0.9666023592367033,
+          "std": 0.00853045981107897,
+          "n_languages": 135
+        },
+        {
+          "concept": "hair",
+          "mean_similarity": 0.9665884403454875,
+          "std": 0.008006204175009463,
+          "n_languages": 135
+        },
+        {
+          "concept": "hear",
+          "mean_similarity": 0.9665572650379296,
+          "std": 0.00820153547732912,
+          "n_languages": 135
+        },
+        {
+          "concept": "dry",
+          "mean_similarity": 0.9665194922939543,
+          "std": 0.008786210946683026,
+          "n_languages": 135
+        },
+        {
+          "concept": "hot",
+          "mean_similarity": 0.9665028155949436,
+          "std": 0.009069445887650525,
+          "n_languages": 135
+        },
+        {
+          "concept": "walk",
+          "mean_similarity": 0.9665003626537927,
+          "std": 0.009342736383156155,
+          "n_languages": 135
+        },
+        {
+          "concept": "tongue",
+          "mean_similarity": 0.9663859589460739,
+          "std": 0.009479642641338156,
+          "n_languages": 135
+        },
+        {
+          "concept": "moon",
+          "mean_similarity": 0.9663552389764958,
+          "std": 0.01025104761790948,
+          "n_languages": 135
+        },
+        {
+          "concept": "dog",
+          "mean_similarity": 0.9662604278995122,
+          "std": 0.010846089010799295,
+          "n_languages": 135
+        },
+        {
+          "concept": "leaf",
+          "mean_similarity": 0.9662561572796445,
+          "std": 0.008875769338614465,
+          "n_languages": 135
+        },
+        {
+          "concept": "nose",
+          "mean_similarity": 0.9662392484526514,
+          "std": 0.00867862631103223,
+          "n_languages": 135
+        },
+        {
+          "concept": "person",
+          "mean_similarity": 0.9661915347809661,
+          "std": 0.011636977061591265,
+          "n_languages": 135
+        },
+        {
+          "concept": "horn",
+          "mean_similarity": 0.9661557714588751,
+          "std": 0.009741969812297052,
+          "n_languages": 135
+        },
+        {
+          "concept": "round",
+          "mean_similarity": 0.9660360973975454,
+          "std": 0.009859798235117793,
+          "n_languages": 135
+        },
+        {
+          "concept": "see",
+          "mean_similarity": 0.9660187972033005,
+          "std": 0.008858046657746846,
+          "n_languages": 135
+        },
+        {
+          "concept": "belly",
+          "mean_similarity": 0.9659728373021406,
+          "std": 0.008804568072300503,
+          "n_languages": 135
+        },
+        {
+          "concept": "earth",
+          "mean_similarity": 0.9659524014129101,
+          "std": 0.008622308674283602,
+          "n_languages": 135
+        },
+        {
+          "concept": "many",
+          "mean_similarity": 0.9658437854088312,
+          "std": 0.009056960301912139,
+          "n_languages": 135
+        },
+        {
+          "concept": "ash",
+          "mean_similarity": 0.9658145772355797,
+          "std": 0.010226238789139306,
+          "n_languages": 135
+        },
+        {
+          "concept": "cold",
+          "mean_similarity": 0.9657122361526799,
+          "std": 0.009727389602081783,
+          "n_languages": 135
+        },
+        {
+          "concept": "night",
+          "mean_similarity": 0.9656941295946704,
+          "std": 0.00898967466934872,
+          "n_languages": 135
+        },
+        {
+          "concept": "bone",
+          "mean_similarity": 0.965546472731357,
+          "std": 0.010468388536361242,
+          "n_languages": 135
+        },
+        {
+          "concept": "tooth",
+          "mean_similarity": 0.9655148352061346,
+          "std": 0.009370343054227414,
+          "n_languages": 135
+        },
+        {
+          "concept": "big",
+          "mean_similarity": 0.9654600941013635,
+          "std": 0.009438811911436277,
+          "n_languages": 135
+        },
+        {
+          "concept": "long",
+          "mean_similarity": 0.9654068237831405,
+          "std": 0.009267052828964254,
+          "n_languages": 135
+        },
+        {
+          "concept": "new",
+          "mean_similarity": 0.9653820818893206,
+          "std": 0.010851125849966585,
+          "n_languages": 135
+        },
+        {
+          "concept": "two",
+          "mean_similarity": 0.9651984642696723,
+          "std": 0.008601167877943574,
+          "n_languages": 135
+        },
+        {
+          "concept": "drink",
+          "mean_similarity": 0.9650425077510568,
+          "std": 0.009339018752541487,
+          "n_languages": 135
+        },
+        {
+          "concept": "neck",
+          "mean_similarity": 0.9650184752487995,
+          "std": 0.009787965710681749,
+          "n_languages": 135
+        },
+        {
+          "concept": "eye",
+          "mean_similarity": 0.9649870690355563,
+          "std": 0.008731170825697524,
+          "n_languages": 135
+        },
+        {
+          "concept": "flesh",
+          "mean_similarity": 0.9649726836390791,
+          "std": 0.010344315781540055,
+          "n_languages": 135
+        },
+        {
+          "concept": "path",
+          "mean_similarity": 0.9649052260506711,
+          "std": 0.008849311508823345,
+          "n_languages": 135
+        },
+        {
+          "concept": "name",
+          "mean_similarity": 0.9648918258781723,
+          "std": 0.009418518307660469,
+          "n_languages": 135
+        },
+        {
+          "concept": "white",
+          "mean_similarity": 0.9648013641137116,
+          "std": 0.00968173693670152,
+          "n_languages": 135
+        },
+        {
+          "concept": "die",
+          "mean_similarity": 0.9647821849985164,
+          "std": 0.009678180321748237,
+          "n_languages": 135
+        },
+        {
+          "concept": "say",
+          "mean_similarity": 0.9645050346843377,
+          "std": 0.009534095862293675,
+          "n_languages": 135
+        },
+        {
+          "concept": "skin",
+          "mean_similarity": 0.9642995258783129,
+          "std": 0.010563022288885709,
+          "n_languages": 135
+        },
+        {
+          "concept": "hand",
+          "mean_similarity": 0.9642915211378285,
+          "std": 0.009897489261807493,
+          "n_languages": 135
+        },
+        {
+          "concept": "eat",
+          "mean_similarity": 0.964245088179612,
+          "std": 0.010285786484498011,
+          "n_languages": 135
+        },
+        {
+          "concept": "fire",
+          "mean_similarity": 0.9640722696193581,
+          "std": 0.00878104968301159,
+          "n_languages": 135
+        },
+        {
+          "concept": "louse",
+          "mean_similarity": 0.9636444606903755,
+          "std": 0.009583474943096259,
+          "n_languages": 135
+        },
+        {
+          "concept": "good",
+          "mean_similarity": 0.9634829017461143,
+          "std": 0.009317788916060176,
+          "n_languages": 135
+        },
+        {
+          "concept": "know",
+          "mean_similarity": 0.9633988838848262,
+          "std": 0.009465299205939854,
+          "n_languages": 135
+        },
+        {
+          "concept": "sun",
+          "mean_similarity": 0.9629755473976389,
+          "std": 0.010389393142102039,
+          "n_languages": 135
+        },
+        {
+          "concept": "mouth",
+          "mean_similarity": 0.9629536415540174,
+          "std": 0.010988460517732284,
+          "n_languages": 135
+        },
+        {
+          "concept": "I",
+          "mean_similarity": 0.9629385172550283,
+          "std": 0.007288230978207749,
+          "n_languages": 135
+        },
+        {
+          "concept": "head",
+          "mean_similarity": 0.9628382502158291,
+          "std": 0.008957148590116225,
+          "n_languages": 135
+        },
+        {
+          "concept": "foot",
+          "mean_similarity": 0.962759034666068,
+          "std": 0.010404998873137651,
+          "n_languages": 135
+        },
+        {
+          "concept": "come",
+          "mean_similarity": 0.9625992729484728,
+          "std": 0.01063935568217234,
+          "n_languages": 135
+        },
+        {
+          "concept": "all",
+          "mean_similarity": 0.9625487252331976,
+          "std": 0.008900490169194626,
+          "n_languages": 135
+        },
+        {
+          "concept": "stand",
+          "mean_similarity": 0.9625391933769075,
+          "std": 0.008666682890951774,
+          "n_languages": 135
+        },
+        {
+          "concept": "blood",
+          "mean_similarity": 0.9623343896123236,
+          "std": 0.010202099632098392,
+          "n_languages": 135
+        },
+        {
+          "concept": "give",
+          "mean_similarity": 0.9619704079883513,
+          "std": 0.010063726547780092,
+          "n_languages": 135
+        },
+        {
+          "concept": "you",
+          "mean_similarity": 0.9615211915865451,
+          "std": 0.009158797267237664,
+          "n_languages": 135
+        },
+        {
+          "concept": "this",
+          "mean_similarity": 0.9614264798523974,
+          "std": 0.008881425198147384,
+          "n_languages": 135
+        },
+        {
+          "concept": "one",
+          "mean_similarity": 0.961415978913992,
+          "std": 0.009477620627891247,
+          "n_languages": 135
+        },
+        {
+          "concept": "full",
+          "mean_similarity": 0.9613381809215104,
+          "std": 0.00995678335832574,
+          "n_languages": 135
+        },
+        {
+          "concept": "he",
+          "mean_similarity": 0.9611131457422074,
+          "std": 0.008431373590156013,
+          "n_languages": 135
+        },
+        {
+          "concept": "we",
+          "mean_similarity": 0.9604865881889249,
+          "std": 0.008876008693891324,
+          "n_languages": 135
+        },
+        {
+          "concept": "not",
+          "mean_similarity": 0.9602808409187997,
+          "std": 0.009553261735609211,
+          "n_languages": 135
+        },
+        {
+          "concept": "that",
+          "mean_similarity": 0.9601280832673219,
+          "std": 0.007983842442420749,
+          "n_languages": 135
+        },
+        {
+          "concept": "who",
+          "mean_similarity": 0.959106537298154,
+          "std": 0.008882067285791165,
+          "n_languages": 135
+        },
+        {
+          "concept": "what",
+          "mean_similarity": 0.9584542626118117,
+          "std": 0.009593101754794582,
+          "n_languages": 135
+        }
+      ],
+      "spearman_vs_k3": 0.06340128130460104,
+      "spearman_p": 0.5287743638861414,
+      "mean_convergence": 0.965663530296553
+    },
+    {
+      "k": 1,
+      "rankings": [
+        {
+          "concept": "person",
+          "mean_similarity": 0.14032952580364697,
+          "std": 0.193366603953444,
+          "n_languages": 135
+        },
+        {
+          "concept": "heart",
+          "mean_similarity": 0.13229052804678543,
+          "std": 0.21171898304383097,
+          "n_languages": 135
+        },
+        {
+          "concept": "star",
+          "mean_similarity": 0.12718844150638356,
+          "std": 0.18810440994222666,
+          "n_languages": 135
+        },
+        {
+          "concept": "green",
+          "mean_similarity": 0.12560730618714921,
+          "std": 0.21150859117586276,
+          "n_languages": 135
+        },
+        {
+          "concept": "moon",
+          "mean_similarity": 0.12551660457924216,
+          "std": 0.19431579879827562,
+          "n_languages": 135
+        },
+        {
+          "concept": "woman",
+          "mean_similarity": 0.12192968208964207,
+          "std": 0.18108679099814798,
+          "n_languages": 135
+        },
+        {
+          "concept": "name",
+          "mean_similarity": 0.12132348318879405,
+          "std": 0.1828976273606015,
+          "n_languages": 135
+        },
+        {
+          "concept": "mountain",
+          "mean_similarity": 0.11910788458369308,
+          "std": 0.1743131969268681,
+          "n_languages": 135
+        },
+        {
+          "concept": "man",
+          "mean_similarity": 0.11668833529249847,
+          "std": 0.18160031928449796,
+          "n_languages": 135
+        },
+        {
+          "concept": "new",
+          "mean_similarity": 0.11560590308847539,
+          "std": 0.19370217236913193,
+          "n_languages": 135
+        },
+        {
+          "concept": "egg",
+          "mean_similarity": 0.10715557280329507,
+          "std": 0.20358301877061064,
+          "n_languages": 135
+        },
+        {
+          "concept": "small",
+          "mean_similarity": 0.10522319675955204,
+          "std": 0.17743794259709744,
+          "n_languages": 135
+        },
+        {
+          "concept": "water",
+          "mean_similarity": 0.10394290392495595,
+          "std": 0.181090617289593,
+          "n_languages": 135
+        },
+        {
+          "concept": "many",
+          "mean_similarity": 0.10284622070265938,
+          "std": 0.17859616549626975,
+          "n_languages": 135
+        },
+        {
+          "concept": "fish",
+          "mean_similarity": 0.10174730919779083,
+          "std": 0.18064493719414623,
+          "n_languages": 135
+        },
+        {
+          "concept": "bird",
+          "mean_similarity": 0.10014848441779091,
+          "std": 0.17694260041439283,
+          "n_languages": 135
+        },
+        {
+          "concept": "red",
+          "mean_similarity": 0.09999340073795054,
+          "std": 0.19602082215600952,
+          "n_languages": 135
+        },
+        {
+          "concept": "two",
+          "mean_similarity": 0.09947291294004892,
+          "std": 0.16563117326006968,
+          "n_languages": 135
+        },
+        {
+          "concept": "night",
+          "mean_similarity": 0.09887610465598055,
+          "std": 0.17600773472802603,
+          "n_languages": 135
+        },
+        {
+          "concept": "rain",
+          "mean_similarity": 0.09544288486271041,
+          "std": 0.18179154369957948,
+          "n_languages": 135
+        },
+        {
+          "concept": "flesh",
+          "mean_similarity": 0.09475443461279917,
+          "std": 0.187403930642005,
+          "n_languages": 135
+        },
+        {
+          "concept": "blood",
+          "mean_similarity": 0.09373610020412523,
+          "std": 0.2081252651718227,
+          "n_languages": 135
+        },
+        {
+          "concept": "long",
+          "mean_similarity": 0.09287359756531287,
+          "std": 0.18474406631429993,
+          "n_languages": 135
+        },
+        {
+          "concept": "you",
+          "mean_similarity": 0.09238368966413349,
+          "std": 0.1673276426951758,
+          "n_languages": 135
+        },
+        {
+          "concept": "earth",
+          "mean_similarity": 0.09107620599435731,
+          "std": 0.15109737460439407,
+          "n_languages": 135
+        },
+        {
+          "concept": "big",
+          "mean_similarity": 0.09079919597375113,
+          "std": 0.16625281442378723,
+          "n_languages": 135
+        },
+        {
+          "concept": "not",
+          "mean_similarity": 0.0898893967988229,
+          "std": 0.16876196382210004,
+          "n_languages": 135
+        },
+        {
+          "concept": "stone",
+          "mean_similarity": 0.08932496348936607,
+          "std": 0.1664803205501706,
+          "n_languages": 135
+        },
+        {
+          "concept": "sun",
+          "mean_similarity": 0.08899952107858554,
+          "std": 0.17248615928541144,
+          "n_languages": 135
+        },
+        {
+          "concept": "one",
+          "mean_similarity": 0.08738377655941525,
+          "std": 0.16424959889870072,
+          "n_languages": 135
+        },
+        {
+          "concept": "all",
+          "mean_similarity": 0.08724828451578019,
+          "std": 0.16124852113570928,
+          "n_languages": 135
+        },
+        {
+          "concept": "tree",
+          "mean_similarity": 0.08699154267692209,
+          "std": 0.1737226133226877,
+          "n_languages": 135
+        },
+        {
+          "concept": "cloud",
+          "mean_similarity": 0.0858174900622348,
+          "std": 0.16756002967158784,
+          "n_languages": 135
+        },
+        {
+          "concept": "head",
+          "mean_similarity": 0.08160216719625976,
+          "std": 0.16395960309148036,
+          "n_languages": 135
+        },
+        {
+          "concept": "yellow",
+          "mean_similarity": 0.0811381794264692,
+          "std": 0.15855416871704875,
+          "n_languages": 135
+        },
+        {
+          "concept": "tongue",
+          "mean_similarity": 0.0805182726325651,
+          "std": 0.1644484257916841,
+          "n_languages": 135
+        },
+        {
+          "concept": "black",
+          "mean_similarity": 0.0801277293757697,
+          "std": 0.1670597843400926,
+          "n_languages": 135
+        },
+        {
+          "concept": "dog",
+          "mean_similarity": 0.07899891808509805,
+          "std": 0.16508718937549488,
+          "n_languages": 135
+        },
+        {
+          "concept": "I",
+          "mean_similarity": 0.0788768723525151,
+          "std": 0.13284999090297903,
+          "n_languages": 135
+        },
+        {
+          "concept": "hot",
+          "mean_similarity": 0.07875086361551968,
+          "std": 0.16806050158147048,
+          "n_languages": 135
+        },
+        {
+          "concept": "nose",
+          "mean_similarity": 0.07804998591242057,
+          "std": 0.1699118680093232,
+          "n_languages": 135
+        },
+        {
+          "concept": "root",
+          "mean_similarity": 0.07728731812758553,
+          "std": 0.156069032220237,
+          "n_languages": 135
+        },
+        {
+          "concept": "eye",
+          "mean_similarity": 0.07725797108741318,
+          "std": 0.1718231835822091,
+          "n_languages": 135
+        },
+        {
+          "concept": "smoke",
+          "mean_similarity": 0.07718886345187045,
+          "std": 0.15897544940148706,
+          "n_languages": 135
+        },
+        {
+          "concept": "knee",
+          "mean_similarity": 0.07702470811286304,
+          "std": 0.15213513038217302,
+          "n_languages": 135
+        },
+        {
+          "concept": "know",
+          "mean_similarity": 0.07615650211569878,
+          "std": 0.1490454408733577,
+          "n_languages": 135
+        },
+        {
+          "concept": "this",
+          "mean_similarity": 0.07602215036292889,
+          "std": 0.14348518227008875,
+          "n_languages": 135
+        },
+        {
+          "concept": "what",
+          "mean_similarity": 0.07570735738984422,
+          "std": 0.14486702749789088,
+          "n_languages": 135
+        },
+        {
+          "concept": "good",
+          "mean_similarity": 0.07565608581209225,
+          "std": 0.16870478306832346,
+          "n_languages": 135
+        },
+        {
+          "concept": "cold",
+          "mean_similarity": 0.07322310048563974,
+          "std": 0.15810416478439648,
+          "n_languages": 135
+        },
+        {
+          "concept": "who",
+          "mean_similarity": 0.07288698569250769,
+          "std": 0.13735382484347422,
+          "n_languages": 135
+        },
+        {
+          "concept": "tooth",
+          "mean_similarity": 0.07216510704104698,
+          "std": 0.16529593381412067,
+          "n_languages": 135
+        },
+        {
+          "concept": "hand",
+          "mean_similarity": 0.07156402340113369,
+          "std": 0.1694293116038616,
+          "n_languages": 135
+        },
+        {
+          "concept": "full",
+          "mean_similarity": 0.07102202400224764,
+          "std": 0.14217144945028393,
+          "n_languages": 135
+        },
+        {
+          "concept": "round",
+          "mean_similarity": 0.0709894891731332,
+          "std": 0.13847047461230885,
+          "n_languages": 135
+        },
+        {
+          "concept": "sit",
+          "mean_similarity": 0.07049311174349446,
+          "std": 0.1365248678821662,
+          "n_languages": 135
+        },
+        {
+          "concept": "die",
+          "mean_similarity": 0.069601575305228,
+          "std": 0.1508540528433009,
+          "n_languages": 135
+        },
+        {
+          "concept": "leaf",
+          "mean_similarity": 0.06942729865118723,
+          "std": 0.14365772602383275,
+          "n_languages": 135
+        },
+        {
+          "concept": "white",
+          "mean_similarity": 0.0683899717079132,
+          "std": 0.16137136908902094,
+          "n_languages": 135
+        },
+        {
+          "concept": "dry",
+          "mean_similarity": 0.06814822302480106,
+          "std": 0.1533266685102047,
+          "n_languages": 135
+        },
+        {
+          "concept": "he",
+          "mean_similarity": 0.06790954839739297,
+          "std": 0.13904130584509503,
+          "n_languages": 135
+        },
+        {
+          "concept": "path",
+          "mean_similarity": 0.06701794033754514,
+          "std": 0.13746203086467887,
+          "n_languages": 135
+        },
+        {
+          "concept": "walk",
+          "mean_similarity": 0.06685907409651683,
+          "std": 0.13426584831606597,
+          "n_languages": 135
+        },
+        {
+          "concept": "say",
+          "mean_similarity": 0.0658983228622803,
+          "std": 0.1504785701211015,
+          "n_languages": 135
+        },
+        {
+          "concept": "swim",
+          "mean_similarity": 0.06519133536468025,
+          "std": 0.14805888358537622,
+          "n_languages": 135
+        },
+        {
+          "concept": "kill",
+          "mean_similarity": 0.06479063081657996,
+          "std": 0.13701477953025779,
+          "n_languages": 135
+        },
+        {
+          "concept": "horn",
+          "mean_similarity": 0.06340128945688607,
+          "std": 0.15232719997038535,
+          "n_languages": 135
+        },
+        {
+          "concept": "breast",
+          "mean_similarity": 0.06329872616663763,
+          "std": 0.15689355536336258,
+          "n_languages": 135
+        },
+        {
+          "concept": "skin",
+          "mean_similarity": 0.06292689714150536,
+          "std": 0.16162090622469838,
+          "n_languages": 135
+        },
+        {
+          "concept": "foot",
+          "mean_similarity": 0.06245657075589684,
+          "std": 0.13732201482439327,
+          "n_languages": 135
+        },
+        {
+          "concept": "grease",
+          "mean_similarity": 0.06205660488258476,
+          "std": 0.15202003288842236,
+          "n_languages": 135
+        },
+        {
+          "concept": "we",
+          "mean_similarity": 0.061456392652927405,
+          "std": 0.14546499471826518,
+          "n_languages": 135
+        },
+        {
+          "concept": "seed",
+          "mean_similarity": 0.060677290642173164,
+          "std": 0.14553682771339074,
+          "n_languages": 135
+        },
+        {
+          "concept": "see",
+          "mean_similarity": 0.06062726141027775,
+          "std": 0.15443167390116494,
+          "n_languages": 135
+        },
+        {
+          "concept": "fly",
+          "mean_similarity": 0.060375902272775894,
+          "std": 0.1381644884709423,
+          "n_languages": 135
+        },
+        {
+          "concept": "sleep",
+          "mean_similarity": 0.05905590103721294,
+          "std": 0.14623852389889364,
+          "n_languages": 135
+        },
+        {
+          "concept": "hair",
+          "mean_similarity": 0.0588818680475994,
+          "std": 0.1535364889620906,
+          "n_languages": 135
+        },
+        {
+          "concept": "belly",
+          "mean_similarity": 0.05781377109621112,
+          "std": 0.14993815188238638,
+          "n_languages": 135
+        },
+        {
+          "concept": "ear",
+          "mean_similarity": 0.057284175572574494,
+          "std": 0.15209570237388154,
+          "n_languages": 135
+        },
+        {
+          "concept": "bone",
+          "mean_similarity": 0.057267649222332635,
+          "std": 0.15707473042330503,
+          "n_languages": 135
+        },
+        {
+          "concept": "liver",
+          "mean_similarity": 0.05711012899775039,
+          "std": 0.1499060741934252,
+          "n_languages": 135
+        },
+        {
+          "concept": "sand",
+          "mean_similarity": 0.05702321045276457,
+          "std": 0.15145328114056542,
+          "n_languages": 135
+        },
+        {
+          "concept": "mouth",
+          "mean_similarity": 0.05600380378461618,
+          "std": 0.14443300025025174,
+          "n_languages": 135
+        },
+        {
+          "concept": "hear",
+          "mean_similarity": 0.05582856701659305,
+          "std": 0.13836140465843758,
+          "n_languages": 135
+        },
+        {
+          "concept": "fire",
+          "mean_similarity": 0.052545816244992084,
+          "std": 0.14987568116305458,
+          "n_languages": 135
+        },
+        {
+          "concept": "feather",
+          "mean_similarity": 0.051995974321595737,
+          "std": 0.13639187665932778,
+          "n_languages": 135
+        },
+        {
+          "concept": "burn",
+          "mean_similarity": 0.05192653616750239,
+          "std": 0.11916782393999653,
+          "n_languages": 135
+        },
+        {
+          "concept": "drink",
+          "mean_similarity": 0.05055398464053751,
+          "std": 0.1378378663753555,
+          "n_languages": 135
+        },
+        {
+          "concept": "come",
+          "mean_similarity": 0.04944077143386766,
+          "std": 0.14176257518127988,
+          "n_languages": 135
+        },
+        {
+          "concept": "give",
+          "mean_similarity": 0.048757387108928255,
+          "std": 0.13100569159662132,
+          "n_languages": 135
+        },
+        {
+          "concept": "stand",
+          "mean_similarity": 0.04867740897646864,
+          "std": 0.12945574935579715,
+          "n_languages": 135
+        },
+        {
+          "concept": "claw",
+          "mean_similarity": 0.04713911760836148,
+          "std": 0.12683520213666066,
+          "n_languages": 135
+        },
+        {
+          "concept": "eat",
+          "mean_similarity": 0.04663645343092739,
+          "std": 0.13945772183305802,
+          "n_languages": 135
+        },
+        {
+          "concept": "that",
+          "mean_similarity": 0.04466421321177692,
+          "std": 0.12257224667996655,
+          "n_languages": 135
+        },
+        {
+          "concept": "lie",
+          "mean_similarity": 0.043466353366665454,
+          "std": 0.11822529893159034,
+          "n_languages": 135
+        },
+        {
+          "concept": "neck",
+          "mean_similarity": 0.04149299036083448,
+          "std": 0.13770944181250883,
+          "n_languages": 135
+        },
+        {
+          "concept": "bark",
+          "mean_similarity": 0.041117592940765085,
+          "std": 0.11647502995694382,
+          "n_languages": 135
+        },
+        {
+          "concept": "tail",
+          "mean_similarity": 0.04100559843370574,
+          "std": 0.13047929072046974,
+          "n_languages": 135
+        },
+        {
+          "concept": "ash",
+          "mean_similarity": 0.04097489951857696,
+          "std": 0.1304737384497418,
+          "n_languages": 135
+        },
+        {
+          "concept": "bite",
+          "mean_similarity": 0.03683891399172161,
+          "std": 0.11908635506941014,
+          "n_languages": 135
+        },
+        {
+          "concept": "louse",
+          "mean_similarity": 0.021324443003139872,
+          "std": 0.12002361271033928,
+          "n_languages": 135
+        }
+      ],
+      "spearman_vs_k3": 0.9849970879440885,
+      "spearman_p": 2.3402545647578437e-77,
+      "mean_convergence": 0.07613624809004534
+    },
+    {
+      "k": 3,
+      "rankings": [
+        {
+          "concept": "person",
+          "mean_similarity": 0.1529223831983351,
+          "std": 0.18292514449267122,
+          "n_languages": 135
+        },
+        {
+          "concept": "heart",
+          "mean_similarity": 0.14119315025355345,
+          "std": 0.20058471601274241,
+          "n_languages": 135
+        },
+        {
+          "concept": "green",
+          "mean_similarity": 0.13363525729614512,
+          "std": 0.20444497581458446,
+          "n_languages": 135
+        },
+        {
+          "concept": "woman",
+          "mean_similarity": 0.13223846275161685,
+          "std": 0.1687144548357728,
+          "n_languages": 135
+        },
+        {
+          "concept": "star",
+          "mean_similarity": 0.13203433657975502,
+          "std": 0.18638745526238182,
+          "n_languages": 135
+        },
+        {
+          "concept": "moon",
+          "mean_similarity": 0.13182482279746813,
+          "std": 0.1950716217269515,
+          "n_languages": 135
+        },
+        {
+          "concept": "name",
+          "mean_similarity": 0.12955483447027863,
+          "std": 0.174961459139025,
+          "n_languages": 135
+        },
+        {
+          "concept": "new",
+          "mean_similarity": 0.12566133024459772,
+          "std": 0.1882544532875797,
+          "n_languages": 135
+        },
+        {
+          "concept": "man",
+          "mean_similarity": 0.1241238800251609,
+          "std": 0.1733298499944154,
+          "n_languages": 135
+        },
+        {
+          "concept": "mountain",
+          "mean_similarity": 0.12256779067223803,
+          "std": 0.17439068970659655,
+          "n_languages": 135
+        },
+        {
+          "concept": "small",
+          "mean_similarity": 0.11541353204957258,
+          "std": 0.1655343296554424,
+          "n_languages": 135
+        },
+        {
+          "concept": "egg",
+          "mean_similarity": 0.11418301531620129,
+          "std": 0.1991851572614286,
+          "n_languages": 135
+        },
+        {
+          "concept": "many",
+          "mean_similarity": 0.11179804890958159,
+          "std": 0.16801755188937542,
+          "n_languages": 135
+        },
+        {
+          "concept": "water",
+          "mean_similarity": 0.10972825880892273,
+          "std": 0.1708548784963352,
+          "n_languages": 135
+        },
+        {
+          "concept": "fish",
+          "mean_similarity": 0.10855534087604754,
+          "std": 0.17578110851790432,
+          "n_languages": 135
+        },
+        {
+          "concept": "red",
+          "mean_similarity": 0.1071948020843341,
+          "std": 0.18656379980285118,
+          "n_languages": 135
+        },
+        {
+          "concept": "night",
+          "mean_similarity": 0.10674697744532025,
+          "std": 0.17131231918673914,
+          "n_languages": 135
+        },
+        {
+          "concept": "two",
+          "mean_similarity": 0.10442081266354504,
+          "std": 0.1549778392396682,
+          "n_languages": 135
+        },
+        {
+          "concept": "rain",
+          "mean_similarity": 0.10154876381193681,
+          "std": 0.1751678897077176,
+          "n_languages": 135
+        },
+        {
+          "concept": "flesh",
+          "mean_similarity": 0.10135573415955089,
+          "std": 0.18275927545353293,
+          "n_languages": 135
+        },
+        {
+          "concept": "long",
+          "mean_similarity": 0.10130546845815704,
+          "std": 0.17279391818900977,
+          "n_languages": 135
+        },
+        {
+          "concept": "bird",
+          "mean_similarity": 0.10025602840270186,
+          "std": 0.17615285455273838,
+          "n_languages": 135
+        },
+        {
+          "concept": "big",
+          "mean_similarity": 0.10016440008717198,
+          "std": 0.15411338573355465,
+          "n_languages": 135
+        },
+        {
+          "concept": "earth",
+          "mean_similarity": 0.09943150364824234,
+          "std": 0.14235816185438546,
+          "n_languages": 135
+        },
+        {
+          "concept": "blood",
+          "mean_similarity": 0.09937781744270137,
+          "std": 0.20014346818701956,
+          "n_languages": 135
+        },
+        {
+          "concept": "stone",
+          "mean_similarity": 0.09764115020549725,
+          "std": 0.1560575642682029,
+          "n_languages": 135
+        },
+        {
+          "concept": "sun",
+          "mean_similarity": 0.0954579330271559,
+          "std": 0.17018939338064132,
+          "n_languages": 135
+        },
+        {
+          "concept": "all",
+          "mean_similarity": 0.09390897121448111,
+          "std": 0.15166465078754182,
+          "n_languages": 135
+        },
+        {
+          "concept": "tree",
+          "mean_similarity": 0.09306859842665668,
+          "std": 0.16800397970109324,
+          "n_languages": 135
+        },
+        {
+          "concept": "you",
+          "mean_similarity": 0.08967563681309888,
+          "std": 0.16042949661976347,
+          "n_languages": 135
+        },
+        {
+          "concept": "not",
+          "mean_similarity": 0.08904732786137436,
+          "std": 0.15571396204078755,
+          "n_languages": 135
+        },
+        {
+          "concept": "one",
+          "mean_similarity": 0.08866627376269881,
+          "std": 0.14926128533937486,
+          "n_languages": 135
+        },
+        {
+          "concept": "black",
+          "mean_similarity": 0.08631517502607149,
+          "std": 0.1623221423133855,
+          "n_languages": 135
+        },
+        {
+          "concept": "head",
+          "mean_similarity": 0.08572762294416165,
+          "std": 0.15266113043436283,
+          "n_languages": 135
+        },
+        {
+          "concept": "cloud",
+          "mean_similarity": 0.08558311504317362,
+          "std": 0.16910004847149673,
+          "n_languages": 135
+        },
+        {
+          "concept": "eye",
+          "mean_similarity": 0.08480773667648275,
+          "std": 0.16041723051464205,
+          "n_languages": 135
+        },
+        {
+          "concept": "hot",
+          "mean_similarity": 0.08477099143741501,
+          "std": 0.15429303699977118,
+          "n_languages": 135
+        },
+        {
+          "concept": "tongue",
+          "mean_similarity": 0.08346725813995129,
+          "std": 0.1612216841426624,
+          "n_languages": 135
+        },
+        {
+          "concept": "nose",
+          "mean_similarity": 0.0833206441987894,
+          "std": 0.16393371010879257,
+          "n_languages": 135
+        },
+        {
+          "concept": "yellow",
+          "mean_similarity": 0.08214430325733847,
+          "std": 0.15385056090717833,
+          "n_languages": 135
+        },
+        {
+          "concept": "dog",
+          "mean_similarity": 0.08206456728637893,
+          "std": 0.16449297115794004,
+          "n_languages": 135
+        },
+        {
+          "concept": "good",
+          "mean_similarity": 0.08193295550121216,
+          "std": 0.15186139671775492,
+          "n_languages": 135
+        },
+        {
+          "concept": "know",
+          "mean_similarity": 0.0802318196310208,
+          "std": 0.1418588569363893,
+          "n_languages": 135
+        },
+        {
+          "concept": "root",
+          "mean_similarity": 0.07933538040302086,
+          "std": 0.1504923369172296,
+          "n_languages": 135
+        },
+        {
+          "concept": "tooth",
+          "mean_similarity": 0.0776822493438972,
+          "std": 0.15694848918565898,
+          "n_languages": 135
+        },
+        {
+          "concept": "smoke",
+          "mean_similarity": 0.07710084237749883,
+          "std": 0.1554318078033806,
+          "n_languages": 135
+        },
+        {
+          "concept": "cold",
+          "mean_similarity": 0.07648954532804238,
+          "std": 0.14394258287808306,
+          "n_languages": 135
+        },
+        {
+          "concept": "full",
+          "mean_similarity": 0.07526389285732085,
+          "std": 0.13403791851042904,
+          "n_languages": 135
+        },
+        {
+          "concept": "what",
+          "mean_similarity": 0.07506640082997182,
+          "std": 0.13196499748504145,
+          "n_languages": 135
+        },
+        {
+          "concept": "hand",
+          "mean_similarity": 0.07478734553488098,
+          "std": 0.15434296947340884,
+          "n_languages": 135
+        },
+        {
+          "concept": "white",
+          "mean_similarity": 0.07476059908115042,
+          "std": 0.1481624994112304,
+          "n_languages": 135
+        },
+        {
+          "concept": "I",
+          "mean_similarity": 0.07423124531873572,
+          "std": 0.12128362232760788,
+          "n_languages": 135
+        },
+        {
+          "concept": "this",
+          "mean_similarity": 0.07298327888814342,
+          "std": 0.13270277027783997,
+          "n_languages": 135
+        },
+        {
+          "concept": "leaf",
+          "mean_similarity": 0.07271171397635477,
+          "std": 0.1371144127647682,
+          "n_languages": 135
+        },
+        {
+          "concept": "knee",
+          "mean_similarity": 0.07226986794132348,
+          "std": 0.15176743587598188,
+          "n_languages": 135
+        },
+        {
+          "concept": "die",
+          "mean_similarity": 0.07211244491160691,
+          "std": 0.14468139164396324,
+          "n_languages": 135
+        },
+        {
+          "concept": "path",
+          "mean_similarity": 0.0714742826967035,
+          "std": 0.12993014183302048,
+          "n_languages": 135
+        },
+        {
+          "concept": "say",
+          "mean_similarity": 0.07123923651497398,
+          "std": 0.1394328810089767,
+          "n_languages": 135
+        },
+        {
+          "concept": "who",
+          "mean_similarity": 0.07117484314307425,
+          "std": 0.13031577337671418,
+          "n_languages": 135
+        },
+        {
+          "concept": "walk",
+          "mean_similarity": 0.07051091093868289,
+          "std": 0.1223547026503781,
+          "n_languages": 135
+        },
+        {
+          "concept": "skin",
+          "mean_similarity": 0.06875250105582155,
+          "std": 0.153277903626131,
+          "n_languages": 135
+        },
+        {
+          "concept": "dry",
+          "mean_similarity": 0.0683317551922551,
+          "std": 0.15090708126729468,
+          "n_languages": 135
+        },
+        {
+          "concept": "round",
+          "mean_similarity": 0.06810785867244123,
+          "std": 0.12737651150335463,
+          "n_languages": 135
+        },
+        {
+          "concept": "foot",
+          "mean_similarity": 0.06714728200319912,
+          "std": 0.12870660348615523,
+          "n_languages": 135
+        },
+        {
+          "concept": "breast",
+          "mean_similarity": 0.06492509271025067,
+          "std": 0.14960239454941135,
+          "n_languages": 135
+        },
+        {
+          "concept": "hair",
+          "mean_similarity": 0.06436232464958859,
+          "std": 0.14044872164655092,
+          "n_languages": 135
+        },
+        {
+          "concept": "see",
+          "mean_similarity": 0.0641951872205892,
+          "std": 0.13968996493777264,
+          "n_languages": 135
+        },
+        {
+          "concept": "grease",
+          "mean_similarity": 0.06418378782685259,
+          "std": 0.1471711790578943,
+          "n_languages": 135
+        },
+        {
+          "concept": "horn",
+          "mean_similarity": 0.06251801227692882,
+          "std": 0.15109191750795437,
+          "n_languages": 135
+        },
+        {
+          "concept": "we",
+          "mean_similarity": 0.062439108589130175,
+          "std": 0.13337974022084673,
+          "n_languages": 135
+        },
+        {
+          "concept": "belly",
+          "mean_similarity": 0.06226544839409427,
+          "std": 0.14192834677099436,
+          "n_languages": 135
+        },
+        {
+          "concept": "seed",
+          "mean_similarity": 0.06185617903404837,
+          "std": 0.138697986665176,
+          "n_languages": 135
+        },
+        {
+          "concept": "kill",
+          "mean_similarity": 0.06145893572963608,
+          "std": 0.12872630019417095,
+          "n_languages": 135
+        },
+        {
+          "concept": "he",
+          "mean_similarity": 0.06145854483858707,
+          "std": 0.12946624594296896,
+          "n_languages": 135
+        },
+        {
+          "concept": "mouth",
+          "mean_similarity": 0.061286736865004694,
+          "std": 0.13453451436658934,
+          "n_languages": 135
+        },
+        {
+          "concept": "sit",
+          "mean_similarity": 0.06015609139900009,
+          "std": 0.12463167458994993,
+          "n_languages": 135
+        },
+        {
+          "concept": "bone",
+          "mean_similarity": 0.06004736504233397,
+          "std": 0.1496926557075954,
+          "n_languages": 135
+        },
+        {
+          "concept": "liver",
+          "mean_similarity": 0.058532734451872,
+          "std": 0.14519513548792418,
+          "n_languages": 135
+        },
+        {
+          "concept": "fly",
+          "mean_similarity": 0.058325692436071275,
+          "std": 0.13251445643448015,
+          "n_languages": 135
+        },
+        {
+          "concept": "swim",
+          "mean_similarity": 0.058274255567597855,
+          "std": 0.1407996744515622,
+          "n_languages": 135
+        },
+        {
+          "concept": "ear",
+          "mean_similarity": 0.05814583768391783,
+          "std": 0.14403533377960073,
+          "n_languages": 135
+        },
+        {
+          "concept": "sand",
+          "mean_similarity": 0.057241851266019585,
+          "std": 0.14746711415955047,
+          "n_languages": 135
+        },
+        {
+          "concept": "fire",
+          "mean_similarity": 0.055878104932821304,
+          "std": 0.1401793554980127,
+          "n_languages": 135
+        },
+        {
+          "concept": "hear",
+          "mean_similarity": 0.05499707472215095,
+          "std": 0.12638377089123765,
+          "n_languages": 135
+        },
+        {
+          "concept": "sleep",
+          "mean_similarity": 0.054238703628685644,
+          "std": 0.13833485736849785,
+          "n_languages": 135
+        },
+        {
+          "concept": "come",
+          "mean_similarity": 0.05379782329225176,
+          "std": 0.13392657772570954,
+          "n_languages": 135
+        },
+        {
+          "concept": "drink",
+          "mean_similarity": 0.05289379023782892,
+          "std": 0.13107709954439103,
+          "n_languages": 135
+        },
+        {
+          "concept": "give",
+          "mean_similarity": 0.052028518733026614,
+          "std": 0.12242090020291471,
+          "n_languages": 135
+        },
+        {
+          "concept": "eat",
+          "mean_similarity": 0.04974689355909608,
+          "std": 0.12554960058045533,
+          "n_languages": 135
+        },
+        {
+          "concept": "stand",
+          "mean_similarity": 0.049139053790515495,
+          "std": 0.12014239318153733,
+          "n_languages": 135
+        },
+        {
+          "concept": "feather",
+          "mean_similarity": 0.04591233082050595,
+          "std": 0.1308166471338834,
+          "n_languages": 135
+        },
+        {
+          "concept": "that",
+          "mean_similarity": 0.044077831196719985,
+          "std": 0.1105387677019582,
+          "n_languages": 135
+        },
+        {
+          "concept": "neck",
+          "mean_similarity": 0.0432751003462777,
+          "std": 0.1316549079200415,
+          "n_languages": 135
+        },
+        {
+          "concept": "burn",
+          "mean_similarity": 0.04254937165738433,
+          "std": 0.11281719164077661,
+          "n_languages": 135
+        },
+        {
+          "concept": "tail",
+          "mean_similarity": 0.039622733332443864,
+          "std": 0.1220360619243325,
+          "n_languages": 135
+        },
+        {
+          "concept": "claw",
+          "mean_similarity": 0.03848737798750966,
+          "std": 0.12097758789341947,
+          "n_languages": 135
+        },
+        {
+          "concept": "bark",
+          "mean_similarity": 0.037676285820608967,
+          "std": 0.11036860548918109,
+          "n_languages": 135
+        },
+        {
+          "concept": "lie",
+          "mean_similarity": 0.03748170144077844,
+          "std": 0.10693174035807519,
+          "n_languages": 135
+        },
+        {
+          "concept": "ash",
+          "mean_similarity": 0.03511194565662612,
+          "std": 0.12250669443469998,
+          "n_languages": 135
+        },
+        {
+          "concept": "bite",
+          "mean_similarity": 0.031021943066231853,
+          "std": 0.11166572788822958,
+          "n_languages": 135
+        },
+        {
+          "concept": "louse",
+          "mean_similarity": 0.019649599701229096,
+          "std": 0.11420801851586071,
+          "n_languages": 135
+        }
+      ],
+      "spearman_vs_k3": 0.9999999999999999,
+      "spearman_p": 0.0,
+      "mean_convergence": 0.07867189781999415
+    },
+    {
+      "k": 5,
+      "rankings": [
+        {
+          "concept": "heart",
+          "mean_similarity": 0.14610494825189413,
+          "std": 0.20343186078953387,
+          "n_languages": 135
+        },
+        {
+          "concept": "person",
+          "mean_similarity": 0.14022367333065505,
+          "std": 0.17539467350016966,
+          "n_languages": 135
+        },
+        {
+          "concept": "star",
+          "mean_similarity": 0.13689311790517916,
+          "std": 0.18847561240632357,
+          "n_languages": 135
+        },
+        {
+          "concept": "moon",
+          "mean_similarity": 0.1360361287918146,
+          "std": 0.1958283109466437,
+          "n_languages": 135
+        },
+        {
+          "concept": "green",
+          "mean_similarity": 0.13476666686523733,
+          "std": 0.20648332582565418,
+          "n_languages": 135
+        },
+        {
+          "concept": "new",
+          "mean_similarity": 0.1301409470929897,
+          "std": 0.1875289362534076,
+          "n_languages": 135
+        },
+        {
+          "concept": "woman",
+          "mean_similarity": 0.12936597544992898,
+          "std": 0.16510693748128433,
+          "n_languages": 135
+        },
+        {
+          "concept": "name",
+          "mean_similarity": 0.12830293656212916,
+          "std": 0.1716182666533576,
+          "n_languages": 135
+        },
+        {
+          "concept": "mountain",
+          "mean_similarity": 0.12524742788368493,
+          "std": 0.17610655592623337,
+          "n_languages": 135
+        },
+        {
+          "concept": "man",
+          "mean_similarity": 0.12406774163910093,
+          "std": 0.16797266834624677,
+          "n_languages": 135
+        },
+        {
+          "concept": "small",
+          "mean_similarity": 0.11880084180997792,
+          "std": 0.16836382597607322,
+          "n_languages": 135
+        },
+        {
+          "concept": "egg",
+          "mean_similarity": 0.11609525119884534,
+          "std": 0.20139948757284626,
+          "n_languages": 135
+        },
+        {
+          "concept": "water",
+          "mean_similarity": 0.11353137405627918,
+          "std": 0.17415417909446188,
+          "n_languages": 135
+        },
+        {
+          "concept": "fish",
+          "mean_similarity": 0.11057890145611522,
+          "std": 0.17720000202435637,
+          "n_languages": 135
+        },
+        {
+          "concept": "night",
+          "mean_similarity": 0.11035717079390833,
+          "std": 0.17400152253531348,
+          "n_languages": 135
+        },
+        {
+          "concept": "many",
+          "mean_similarity": 0.10983491303026352,
+          "std": 0.16180830906501262,
+          "n_languages": 135
+        },
+        {
+          "concept": "red",
+          "mean_similarity": 0.10880281616316302,
+          "std": 0.18926103301286354,
+          "n_languages": 135
+        },
+        {
+          "concept": "two",
+          "mean_similarity": 0.10652719485746492,
+          "std": 0.15357557826805426,
+          "n_languages": 135
+        },
+        {
+          "concept": "long",
+          "mean_similarity": 0.1062141164998771,
+          "std": 0.17572177159633331,
+          "n_languages": 135
+        },
+        {
+          "concept": "big",
+          "mean_similarity": 0.10425019415956141,
+          "std": 0.15351554375311677,
+          "n_languages": 135
+        },
+        {
+          "concept": "rain",
+          "mean_similarity": 0.10343706427631248,
+          "std": 0.17691306771077567,
+          "n_languages": 135
+        },
+        {
+          "concept": "earth",
+          "mean_similarity": 0.1033667014549159,
+          "std": 0.14328666655988853,
+          "n_languages": 135
+        },
+        {
+          "concept": "flesh",
+          "mean_similarity": 0.10254910593793579,
+          "std": 0.1848415135299036,
+          "n_languages": 135
+        },
+        {
+          "concept": "bird",
+          "mean_similarity": 0.10099683724712248,
+          "std": 0.1800146788743307,
+          "n_languages": 135
+        },
+        {
+          "concept": "blood",
+          "mean_similarity": 0.09914539678906031,
+          "std": 0.20360090629190017,
+          "n_languages": 135
+        },
+        {
+          "concept": "sun",
+          "mean_similarity": 0.09823915673530252,
+          "std": 0.17053273480752595,
+          "n_languages": 135
+        },
+        {
+          "concept": "stone",
+          "mean_similarity": 0.09746773170098566,
+          "std": 0.157732327861236,
+          "n_languages": 135
+        },
+        {
+          "concept": "tree",
+          "mean_similarity": 0.09577427097418768,
+          "std": 0.17062508595418197,
+          "n_languages": 135
+        },
+        {
+          "concept": "all",
+          "mean_similarity": 0.09480228602941834,
+          "std": 0.1481763334093882,
+          "n_languages": 135
+        },
+        {
+          "concept": "you",
+          "mean_similarity": 0.09227949569512331,
+          "std": 0.1557296712955447,
+          "n_languages": 135
+        },
+        {
+          "concept": "one",
+          "mean_similarity": 0.09146490820135149,
+          "std": 0.14246211120312766,
+          "n_languages": 135
+        },
+        {
+          "concept": "not",
+          "mean_similarity": 0.08999055910890466,
+          "std": 0.14751843181759194,
+          "n_languages": 135
+        },
+        {
+          "concept": "head",
+          "mean_similarity": 0.08970890688368363,
+          "std": 0.151212040256476,
+          "n_languages": 135
+        },
+        {
+          "concept": "eye",
+          "mean_similarity": 0.08802943185797474,
+          "std": 0.16000338286255414,
+          "n_languages": 135
+        },
+        {
+          "concept": "black",
+          "mean_similarity": 0.08802744222336978,
+          "std": 0.16359178231023327,
+          "n_languages": 135
+        },
+        {
+          "concept": "hot",
+          "mean_similarity": 0.08716634539924864,
+          "std": 0.15665624134329054,
+          "n_languages": 135
+        },
+        {
+          "concept": "tongue",
+          "mean_similarity": 0.08621682213793976,
+          "std": 0.16089532791679975,
+          "n_languages": 135
+        },
+        {
+          "concept": "good",
+          "mean_similarity": 0.08559603250774987,
+          "std": 0.15089652440503395,
+          "n_languages": 135
+        },
+        {
+          "concept": "nose",
+          "mean_similarity": 0.08508813392721833,
+          "std": 0.16328954064041593,
+          "n_languages": 135
+        },
+        {
+          "concept": "cloud",
+          "mean_similarity": 0.08308342259892855,
+          "std": 0.16917896621076478,
+          "n_languages": 135
+        },
+        {
+          "concept": "dog",
+          "mean_similarity": 0.08283961505873402,
+          "std": 0.16719807930292688,
+          "n_languages": 135
+        },
+        {
+          "concept": "yellow",
+          "mean_similarity": 0.08173920105807275,
+          "std": 0.15500177113074912,
+          "n_languages": 135
+        },
+        {
+          "concept": "root",
+          "mean_similarity": 0.07977811980310517,
+          "std": 0.15073228073774542,
+          "n_languages": 135
+        },
+        {
+          "concept": "full",
+          "mean_similarity": 0.07846117188534411,
+          "std": 0.1341685589849044,
+          "n_languages": 135
+        },
+        {
+          "concept": "hand",
+          "mean_similarity": 0.07799246282643857,
+          "std": 0.15589901865412745,
+          "n_languages": 135
+        },
+        {
+          "concept": "cold",
+          "mean_similarity": 0.07773467816415815,
+          "std": 0.14591362774798342,
+          "n_languages": 135
+        },
+        {
+          "concept": "what",
+          "mean_similarity": 0.07715206029218978,
+          "std": 0.12363918519402295,
+          "n_languages": 135
+        },
+        {
+          "concept": "know",
+          "mean_similarity": 0.07673310111823023,
+          "std": 0.13904624897867165,
+          "n_languages": 135
+        },
+        {
+          "concept": "white",
+          "mean_similarity": 0.07580650208180076,
+          "std": 0.15074124814627549,
+          "n_languages": 135
+        },
+        {
+          "concept": "I",
+          "mean_similarity": 0.07529911802358873,
+          "std": 0.11514444573877708,
+          "n_languages": 135
+        },
+        {
+          "concept": "path",
+          "mean_similarity": 0.07455147857910839,
+          "std": 0.12697649093226257,
+          "n_languages": 135
+        },
+        {
+          "concept": "tooth",
+          "mean_similarity": 0.07451865165403251,
+          "std": 0.15756528938934236,
+          "n_languages": 135
+        },
+        {
+          "concept": "leaf",
+          "mean_similarity": 0.07436449917258936,
+          "std": 0.13741301919903573,
+          "n_languages": 135
+        },
+        {
+          "concept": "die",
+          "mean_similarity": 0.07383197190288371,
+          "std": 0.1439776228049964,
+          "n_languages": 135
+        },
+        {
+          "concept": "who",
+          "mean_similarity": 0.07348741625024713,
+          "std": 0.12606282799171883,
+          "n_languages": 135
+        },
+        {
+          "concept": "this",
+          "mean_similarity": 0.07329620424016708,
+          "std": 0.12073328755198492,
+          "n_languages": 135
+        },
+        {
+          "concept": "knee",
+          "mean_similarity": 0.07302000045726748,
+          "std": 0.15287222299963707,
+          "n_languages": 135
+        },
+        {
+          "concept": "smoke",
+          "mean_similarity": 0.0729375870354782,
+          "std": 0.15410326207051678,
+          "n_languages": 135
+        },
+        {
+          "concept": "skin",
+          "mean_similarity": 0.06879589470484364,
+          "std": 0.15393705622988094,
+          "n_languages": 135
+        },
+        {
+          "concept": "foot",
+          "mean_similarity": 0.06865281872816141,
+          "std": 0.12946693574188706,
+          "n_languages": 135
+        },
+        {
+          "concept": "dry",
+          "mean_similarity": 0.06737718819438236,
+          "std": 0.15153433180558817,
+          "n_languages": 135
+        },
+        {
+          "concept": "say",
+          "mean_similarity": 0.06736054198167873,
+          "std": 0.13108875255792526,
+          "n_languages": 135
+        },
+        {
+          "concept": "breast",
+          "mean_similarity": 0.06716280529470943,
+          "std": 0.14939643095913435,
+          "n_languages": 135
+        },
+        {
+          "concept": "round",
+          "mean_similarity": 0.06651260159143857,
+          "std": 0.12776616865013785,
+          "n_languages": 135
+        },
+        {
+          "concept": "see",
+          "mean_similarity": 0.06530098435830793,
+          "std": 0.1332446375530952,
+          "n_languages": 135
+        },
+        {
+          "concept": "hair",
+          "mean_similarity": 0.06529501420513299,
+          "std": 0.14116465910678755,
+          "n_languages": 135
+        },
+        {
+          "concept": "walk",
+          "mean_similarity": 0.06463142362081557,
+          "std": 0.11641408896399354,
+          "n_languages": 135
+        },
+        {
+          "concept": "grease",
+          "mean_similarity": 0.06386900497843195,
+          "std": 0.1482156427058524,
+          "n_languages": 135
+        },
+        {
+          "concept": "he",
+          "mean_similarity": 0.0638606415904675,
+          "std": 0.1184503602679751,
+          "n_languages": 135
+        },
+        {
+          "concept": "we",
+          "mean_similarity": 0.06312510713471724,
+          "std": 0.12254440798069698,
+          "n_languages": 135
+        },
+        {
+          "concept": "seed",
+          "mean_similarity": 0.0630999906910794,
+          "std": 0.1402403885080298,
+          "n_languages": 135
+        },
+        {
+          "concept": "mouth",
+          "mean_similarity": 0.06276026183671517,
+          "std": 0.13454563905121453,
+          "n_languages": 135
+        },
+        {
+          "concept": "belly",
+          "mean_similarity": 0.06274183196448528,
+          "std": 0.14309788172583923,
+          "n_languages": 135
+        },
+        {
+          "concept": "kill",
+          "mean_similarity": 0.061357725915484926,
+          "std": 0.1280906479219257,
+          "n_languages": 135
+        },
+        {
+          "concept": "fly",
+          "mean_similarity": 0.06030601943765121,
+          "std": 0.13213743043375958,
+          "n_languages": 135
+        },
+        {
+          "concept": "bone",
+          "mean_similarity": 0.06010435263786616,
+          "std": 0.15060073415862826,
+          "n_languages": 135
+        },
+        {
+          "concept": "liver",
+          "mean_similarity": 0.05969216118657721,
+          "std": 0.14549925220746596,
+          "n_languages": 135
+        },
+        {
+          "concept": "swim",
+          "mean_similarity": 0.0587880262857308,
+          "std": 0.14132796289583227,
+          "n_languages": 135
+        },
+        {
+          "concept": "ear",
+          "mean_similarity": 0.058685880046946554,
+          "std": 0.14409110644710157,
+          "n_languages": 135
+        },
+        {
+          "concept": "horn",
+          "mean_similarity": 0.05863928408673202,
+          "std": 0.14850201184678477,
+          "n_languages": 135
+        },
+        {
+          "concept": "sit",
+          "mean_similarity": 0.05699544338957783,
+          "std": 0.12205888058385242,
+          "n_languages": 135
+        },
+        {
+          "concept": "fire",
+          "mean_similarity": 0.05658371482626247,
+          "std": 0.14064506246984698,
+          "n_languages": 135
+        },
+        {
+          "concept": "sand",
+          "mean_similarity": 0.05649186703331459,
+          "std": 0.1465508337415191,
+          "n_languages": 135
+        },
+        {
+          "concept": "sleep",
+          "mean_similarity": 0.05533462216792348,
+          "std": 0.13653825156125227,
+          "n_languages": 135
+        },
+        {
+          "concept": "drink",
+          "mean_similarity": 0.05476782022311647,
+          "std": 0.1300967554896142,
+          "n_languages": 135
+        },
+        {
+          "concept": "hear",
+          "mean_similarity": 0.05417708190918107,
+          "std": 0.12129832334048746,
+          "n_languages": 135
+        },
+        {
+          "concept": "give",
+          "mean_similarity": 0.05242767372343429,
+          "std": 0.11484616938950581,
+          "n_languages": 135
+        },
+        {
+          "concept": "come",
+          "mean_similarity": 0.05063626889714584,
+          "std": 0.1244607351360704,
+          "n_languages": 135
+        },
+        {
+          "concept": "eat",
+          "mean_similarity": 0.05041364309242944,
+          "std": 0.12299656475587122,
+          "n_languages": 135
+        },
+        {
+          "concept": "stand",
+          "mean_similarity": 0.04783130782597719,
+          "std": 0.11653034519691446,
+          "n_languages": 135
+        },
+        {
+          "concept": "feather",
+          "mean_similarity": 0.04676849458695317,
+          "std": 0.12965267186101048,
+          "n_languages": 135
+        },
+        {
+          "concept": "that",
+          "mean_similarity": 0.04514110196461285,
+          "std": 0.1004400183514967,
+          "n_languages": 135
+        },
+        {
+          "concept": "burn",
+          "mean_similarity": 0.043468763410310855,
+          "std": 0.11227652748876008,
+          "n_languages": 135
+        },
+        {
+          "concept": "neck",
+          "mean_similarity": 0.042397148552149856,
+          "std": 0.13120219443499365,
+          "n_languages": 135
+        },
+        {
+          "concept": "tail",
+          "mean_similarity": 0.03938866726548586,
+          "std": 0.11960854907601241,
+          "n_languages": 135
+        },
+        {
+          "concept": "claw",
+          "mean_similarity": 0.03602737319875753,
+          "std": 0.11919255554285015,
+          "n_languages": 135
+        },
+        {
+          "concept": "bark",
+          "mean_similarity": 0.03593879799013564,
+          "std": 0.10958314330673817,
+          "n_languages": 135
+        },
+        {
+          "concept": "ash",
+          "mean_similarity": 0.035350353747687364,
+          "std": 0.11921617452202635,
+          "n_languages": 135
+        },
+        {
+          "concept": "lie",
+          "mean_similarity": 0.034969663034620714,
+          "std": 0.10457569707639529,
+          "n_languages": 135
+        },
+        {
+          "concept": "bite",
+          "mean_similarity": 0.03114985223924259,
+          "std": 0.10970368664349847,
+          "n_languages": 135
+        },
+        {
+          "concept": "louse",
+          "mean_similarity": 0.019343007492811523,
+          "std": 0.11284240657414739,
+          "n_languages": 135
+        }
+      ],
+      "spearman_vs_k3": 0.9952708211997671,
+      "spearman_p": 4.539719734730949e-102,
+      "mean_convergence": 0.07936473718942304
+    },
+    {
+      "k": 10,
+      "rankings": [
+        {
+          "concept": "heart",
+          "mean_similarity": 0.14121462167858345,
+          "std": 0.19718588652731273,
+          "n_languages": 135
+        },
+        {
+          "concept": "star",
+          "mean_similarity": 0.13907234820376702,
+          "std": 0.18160514661297342,
+          "n_languages": 135
+        },
+        {
+          "concept": "moon",
+          "mean_similarity": 0.1373889711558815,
+          "std": 0.19187148109976365,
+          "n_languages": 135
+        },
+        {
+          "concept": "person",
+          "mean_similarity": 0.13674995029215584,
+          "std": 0.17160632249463123,
+          "n_languages": 135
+        },
+        {
+          "concept": "woman",
+          "mean_similarity": 0.13211830065728924,
+          "std": 0.16573286191891953,
+          "n_languages": 135
+        },
+        {
+          "concept": "name",
+          "mean_similarity": 0.1289931324284579,
+          "std": 0.1747378770699594,
+          "n_languages": 135
+        },
+        {
+          "concept": "green",
+          "mean_similarity": 0.12881709511053901,
+          "std": 0.1952454333416996,
+          "n_languages": 135
+        },
+        {
+          "concept": "mountain",
+          "mean_similarity": 0.12472813922036237,
+          "std": 0.1761200276625864,
+          "n_languages": 135
+        },
+        {
+          "concept": "man",
+          "mean_similarity": 0.12416153266427199,
+          "std": 0.1664215548127486,
+          "n_languages": 135
+        },
+        {
+          "concept": "new",
+          "mean_similarity": 0.11771022719839071,
+          "std": 0.17748023039007513,
+          "n_languages": 135
+        },
+        {
+          "concept": "egg",
+          "mean_similarity": 0.11641997001556148,
+          "std": 0.19486041642994542,
+          "n_languages": 135
+        },
+        {
+          "concept": "night",
+          "mean_similarity": 0.11335936509261696,
+          "std": 0.17642404770595946,
+          "n_languages": 135
+        },
+        {
+          "concept": "fish",
+          "mean_similarity": 0.11068382571607552,
+          "std": 0.17231678032916703,
+          "n_languages": 135
+        },
+        {
+          "concept": "small",
+          "mean_similarity": 0.10816374775017205,
+          "std": 0.15619665098725313,
+          "n_languages": 135
+        },
+        {
+          "concept": "water",
+          "mean_similarity": 0.10808840914918359,
+          "std": 0.16549494980005874,
+          "n_languages": 135
+        },
+        {
+          "concept": "red",
+          "mean_similarity": 0.10620617931106133,
+          "std": 0.180325830373898,
+          "n_languages": 135
+        },
+        {
+          "concept": "long",
+          "mean_similarity": 0.1039328012962823,
+          "std": 0.17556580740199937,
+          "n_languages": 135
+        },
+        {
+          "concept": "bird",
+          "mean_similarity": 0.1016479031363441,
+          "std": 0.17728407378323394,
+          "n_languages": 135
+        },
+        {
+          "concept": "earth",
+          "mean_similarity": 0.10106598387694915,
+          "std": 0.14024264727004923,
+          "n_languages": 135
+        },
+        {
+          "concept": "flesh",
+          "mean_similarity": 0.10058250767861272,
+          "std": 0.1715494456371511,
+          "n_languages": 135
+        },
+        {
+          "concept": "many",
+          "mean_similarity": 0.09951755224343464,
+          "std": 0.1512557780096935,
+          "n_languages": 135
+        },
+        {
+          "concept": "sun",
+          "mean_similarity": 0.09909332127196613,
+          "std": 0.16748057134741035,
+          "n_languages": 135
+        },
+        {
+          "concept": "rain",
+          "mean_similarity": 0.0988652012638045,
+          "std": 0.17229407856268364,
+          "n_languages": 135
+        },
+        {
+          "concept": "blood",
+          "mean_similarity": 0.09874956621696336,
+          "std": 0.193225389457736,
+          "n_languages": 135
+        },
+        {
+          "concept": "tree",
+          "mean_similarity": 0.09698907907376458,
+          "std": 0.1690617387440398,
+          "n_languages": 135
+        },
+        {
+          "concept": "big",
+          "mean_similarity": 0.09625552084406329,
+          "std": 0.1447962200334759,
+          "n_languages": 135
+        },
+        {
+          "concept": "stone",
+          "mean_similarity": 0.09500275198633147,
+          "std": 0.15104055665953875,
+          "n_languages": 135
+        },
+        {
+          "concept": "two",
+          "mean_similarity": 0.09474910063570467,
+          "std": 0.1530465372930467,
+          "n_languages": 135
+        },
+        {
+          "concept": "head",
+          "mean_similarity": 0.09176459568858282,
+          "std": 0.14916147104292665,
+          "n_languages": 135
+        },
+        {
+          "concept": "hot",
+          "mean_similarity": 0.08938206231784607,
+          "std": 0.15599169324634485,
+          "n_languages": 135
+        },
+        {
+          "concept": "nose",
+          "mean_similarity": 0.08809407051737965,
+          "std": 0.16167300418656405,
+          "n_languages": 135
+        },
+        {
+          "concept": "tongue",
+          "mean_similarity": 0.08770923397619082,
+          "std": 0.1568886030585215,
+          "n_languages": 135
+        },
+        {
+          "concept": "eye",
+          "mean_similarity": 0.08617638161120662,
+          "std": 0.1558851588309553,
+          "n_languages": 135
+        },
+        {
+          "concept": "dog",
+          "mean_similarity": 0.08538172506887362,
+          "std": 0.16822141867235166,
+          "n_languages": 135
+        },
+        {
+          "concept": "all",
+          "mean_similarity": 0.0837649584396991,
+          "std": 0.1422340367577985,
+          "n_languages": 135
+        },
+        {
+          "concept": "good",
+          "mean_similarity": 0.08368615081049822,
+          "std": 0.14756130802570555,
+          "n_languages": 135
+        },
+        {
+          "concept": "black",
+          "mean_similarity": 0.08354403713109593,
+          "std": 0.15868308651556767,
+          "n_languages": 135
+        },
+        {
+          "concept": "cloud",
+          "mean_similarity": 0.08228446965968583,
+          "std": 0.1663164726414732,
+          "n_languages": 135
+        },
+        {
+          "concept": "root",
+          "mean_similarity": 0.08018503495595229,
+          "std": 0.14774697704721731,
+          "n_languages": 135
+        },
+        {
+          "concept": "hand",
+          "mean_similarity": 0.0789159531279361,
+          "std": 0.1588561443639957,
+          "n_languages": 135
+        },
+        {
+          "concept": "full",
+          "mean_similarity": 0.07805059936564115,
+          "std": 0.13218913641773714,
+          "n_languages": 135
+        },
+        {
+          "concept": "tooth",
+          "mean_similarity": 0.07731189400154578,
+          "std": 0.15324870542110816,
+          "n_languages": 135
+        },
+        {
+          "concept": "yellow",
+          "mean_similarity": 0.07658394160264995,
+          "std": 0.14944943448413675,
+          "n_languages": 135
+        },
+        {
+          "concept": "path",
+          "mean_similarity": 0.07605697759523,
+          "std": 0.12813292106720325,
+          "n_languages": 135
+        },
+        {
+          "concept": "cold",
+          "mean_similarity": 0.07575034542788502,
+          "std": 0.14345872552737082,
+          "n_languages": 135
+        },
+        {
+          "concept": "white",
+          "mean_similarity": 0.07526126663438104,
+          "std": 0.13983647517296208,
+          "n_languages": 135
+        },
+        {
+          "concept": "smoke",
+          "mean_similarity": 0.07494690911969443,
+          "std": 0.15197913821568085,
+          "n_languages": 135
+        },
+        {
+          "concept": "know",
+          "mean_similarity": 0.07379919488549203,
+          "std": 0.1363976695118122,
+          "n_languages": 135
+        },
+        {
+          "concept": "one",
+          "mean_similarity": 0.07366529079060981,
+          "std": 0.13655546781311761,
+          "n_languages": 135
+        },
+        {
+          "concept": "leaf",
+          "mean_similarity": 0.07292836548836551,
+          "std": 0.1344219946538637,
+          "n_languages": 135
+        },
+        {
+          "concept": "dry",
+          "mean_similarity": 0.0708059432129444,
+          "std": 0.1497276949666058,
+          "n_languages": 135
+        },
+        {
+          "concept": "foot",
+          "mean_similarity": 0.06964333999010966,
+          "std": 0.126116981451228,
+          "n_languages": 135
+        },
+        {
+          "concept": "die",
+          "mean_similarity": 0.06952426190992987,
+          "std": 0.13579337801368463,
+          "n_languages": 135
+        },
+        {
+          "concept": "not",
+          "mean_similarity": 0.06942038869761469,
+          "std": 0.13912858733963876,
+          "n_languages": 135
+        },
+        {
+          "concept": "knee",
+          "mean_similarity": 0.0682140445494437,
+          "std": 0.1489229565665356,
+          "n_languages": 135
+        },
+        {
+          "concept": "hair",
+          "mean_similarity": 0.0659147650673272,
+          "std": 0.13497132786489485,
+          "n_languages": 135
+        },
+        {
+          "concept": "you",
+          "mean_similarity": 0.06587919141375052,
+          "std": 0.1567133178477168,
+          "n_languages": 135
+        },
+        {
+          "concept": "skin",
+          "mean_similarity": 0.0655000148344064,
+          "std": 0.1460107960439451,
+          "n_languages": 135
+        },
+        {
+          "concept": "mouth",
+          "mean_similarity": 0.0648210378245843,
+          "std": 0.13075404106287217,
+          "n_languages": 135
+        },
+        {
+          "concept": "grease",
+          "mean_similarity": 0.06278640793792482,
+          "std": 0.13992345636863504,
+          "n_languages": 135
+        },
+        {
+          "concept": "seed",
+          "mean_similarity": 0.06181430228084622,
+          "std": 0.1388657397211837,
+          "n_languages": 135
+        },
+        {
+          "concept": "bone",
+          "mean_similarity": 0.05941744626471069,
+          "std": 0.13986794123090776,
+          "n_languages": 135
+        },
+        {
+          "concept": "belly",
+          "mean_similarity": 0.05937504278029878,
+          "std": 0.13544238413559045,
+          "n_languages": 135
+        },
+        {
+          "concept": "ear",
+          "mean_similarity": 0.059343089611197844,
+          "std": 0.14167180355957112,
+          "n_languages": 135
+        },
+        {
+          "concept": "swim",
+          "mean_similarity": 0.05879933373314656,
+          "std": 0.14125040622723495,
+          "n_languages": 135
+        },
+        {
+          "concept": "breast",
+          "mean_similarity": 0.05875798337567732,
+          "std": 0.14110431173212662,
+          "n_languages": 135
+        },
+        {
+          "concept": "who",
+          "mean_similarity": 0.058470582942217984,
+          "std": 0.12236397139394095,
+          "n_languages": 135
+        },
+        {
+          "concept": "fire",
+          "mean_similarity": 0.05823954873174289,
+          "std": 0.13665459990610732,
+          "n_languages": 135
+        },
+        {
+          "concept": "horn",
+          "mean_similarity": 0.05813286496344626,
+          "std": 0.14530377321440083,
+          "n_languages": 135
+        },
+        {
+          "concept": "what",
+          "mean_similarity": 0.05804020081862177,
+          "std": 0.1203189134774751,
+          "n_languages": 135
+        },
+        {
+          "concept": "fly",
+          "mean_similarity": 0.05789344047252824,
+          "std": 0.12927583158545183,
+          "n_languages": 135
+        },
+        {
+          "concept": "liver",
+          "mean_similarity": 0.05726957605392583,
+          "std": 0.13927083797535728,
+          "n_languages": 135
+        },
+        {
+          "concept": "round",
+          "mean_similarity": 0.05711877374680849,
+          "std": 0.12381719773597716,
+          "n_languages": 135
+        },
+        {
+          "concept": "sleep",
+          "mean_similarity": 0.05413315743086391,
+          "std": 0.13322720628522133,
+          "n_languages": 135
+        },
+        {
+          "concept": "see",
+          "mean_similarity": 0.05408749723437961,
+          "std": 0.12556638699565384,
+          "n_languages": 135
+        },
+        {
+          "concept": "drink",
+          "mean_similarity": 0.05400075455610334,
+          "std": 0.1245921369922049,
+          "n_languages": 135
+        },
+        {
+          "concept": "kill",
+          "mean_similarity": 0.053343756383202434,
+          "std": 0.1226501820610756,
+          "n_languages": 135
+        },
+        {
+          "concept": "we",
+          "mean_similarity": 0.05331737306136622,
+          "std": 0.12063437514637872,
+          "n_languages": 135
+        },
+        {
+          "concept": "sand",
+          "mean_similarity": 0.053121929219836606,
+          "std": 0.14298922215093898,
+          "n_languages": 135
+        },
+        {
+          "concept": "I",
+          "mean_similarity": 0.05289636991749969,
+          "std": 0.11432160771751423,
+          "n_languages": 135
+        },
+        {
+          "concept": "say",
+          "mean_similarity": 0.0520655017049608,
+          "std": 0.11627836129231861,
+          "n_languages": 135
+        },
+        {
+          "concept": "walk",
+          "mean_similarity": 0.05177614446905052,
+          "std": 0.10991276493604492,
+          "n_languages": 135
+        },
+        {
+          "concept": "this",
+          "mean_similarity": 0.05069518245861199,
+          "std": 0.11567043624094442,
+          "n_languages": 135
+        },
+        {
+          "concept": "sit",
+          "mean_similarity": 0.04813925949234535,
+          "std": 0.11203270262186397,
+          "n_languages": 135
+        },
+        {
+          "concept": "hear",
+          "mean_similarity": 0.04568458580078654,
+          "std": 0.11337437486820187,
+          "n_languages": 135
+        },
+        {
+          "concept": "eat",
+          "mean_similarity": 0.04473040088048096,
+          "std": 0.11674127561850661,
+          "n_languages": 135
+        },
+        {
+          "concept": "feather",
+          "mean_similarity": 0.043548934231768165,
+          "std": 0.12381273029816375,
+          "n_languages": 135
+        },
+        {
+          "concept": "burn",
+          "mean_similarity": 0.0421527956232265,
+          "std": 0.10909915560911888,
+          "n_languages": 135
+        },
+        {
+          "concept": "he",
+          "mean_similarity": 0.04211518735104608,
+          "std": 0.11383318934460437,
+          "n_languages": 135
+        },
+        {
+          "concept": "neck",
+          "mean_similarity": 0.04189588910867374,
+          "std": 0.12738260993952624,
+          "n_languages": 135
+        },
+        {
+          "concept": "come",
+          "mean_similarity": 0.04173660661623406,
+          "std": 0.11804645251369097,
+          "n_languages": 135
+        },
+        {
+          "concept": "give",
+          "mean_similarity": 0.03987426940788748,
+          "std": 0.10983810131093884,
+          "n_languages": 135
+        },
+        {
+          "concept": "tail",
+          "mean_similarity": 0.039792386663901266,
+          "std": 0.11811728391624642,
+          "n_languages": 135
+        },
+        {
+          "concept": "stand",
+          "mean_similarity": 0.039109373399808633,
+          "std": 0.11046336269586426,
+          "n_languages": 135
+        },
+        {
+          "concept": "that",
+          "mean_similarity": 0.03399503943301009,
+          "std": 0.09541809455531541,
+          "n_languages": 135
+        },
+        {
+          "concept": "ash",
+          "mean_similarity": 0.03370468391735811,
+          "std": 0.11599490491769282,
+          "n_languages": 135
+        },
+        {
+          "concept": "claw",
+          "mean_similarity": 0.03268823735002049,
+          "std": 0.11402485206927315,
+          "n_languages": 135
+        },
+        {
+          "concept": "bark",
+          "mean_similarity": 0.03197079664498805,
+          "std": 0.10319175650979524,
+          "n_languages": 135
+        },
+        {
+          "concept": "lie",
+          "mean_similarity": 0.026384387235860625,
+          "std": 0.09817173892376967,
+          "n_languages": 135
+        },
+        {
+          "concept": "bite",
+          "mean_similarity": 0.025100768170998725,
+          "std": 0.10061234071510106,
+          "n_languages": 135
+        },
+        {
+          "concept": "louse",
+          "mean_similarity": 0.018098385496029646,
+          "std": 0.11126585830306776,
+          "n_languages": 135
+        }
+      ],
+      "spearman_vs_k3": 0.948771112405358,
+      "spearman_p": 2.4521033474097034e-51,
+      "mean_convergence": 0.07495952275107463
+    }
+  ],
+  "pairwise_correlations": {
+    "k0_k1": 0.1036458940011648,
+    "k0_k3": 0.06340128130460104,
+    "k0_k5": 0.03954571927781013,
+    "k0_k10": 0.15386138613861383,
+    "k1_k3": 0.9849970879440885,
+    "k1_k5": 0.9787303436225975,
+    "k1_k10": 0.9177285963890506,
+    "k3_k5": 0.9952708211997671,
+    "k3_k10": 0.948771112405358,
+    "k5_k10": 0.9535818287711123
+  }
+}

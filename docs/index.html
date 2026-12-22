@@ -390,9 +390,14 @@
         <div class="chart-card-head">
           <div>
             <div class="chart-card-title">6A. Synchronized Layer-by-Layer Berlin &amp; Kay 3D Color Manifold</div>
-            <div class="chart-card-sub">One depth slider drives every model pane in lockstep. Live PC1 Berlin &amp; Kay Spearman |&rho;<sub>s</sub>| shown per model.</div>
+            <div class="chart-card-sub">Intrinsic per-layer 3D PCA (sign-aligned along PC1). Toggle <strong>Lang-Centered</strong> to peel away additive language shifts (&ell;&#770;) and watch Cluster SNR sharpen live.</div>
           </div>
           <div class="chart-toolbar">
+            <div class="segmented" id="color-view-toggle">
+              <button type="button" data-view="raw" class="active">Raw Clouds</button>
+              <button type="button" data-view="centered">Lang-Centered (e &minus; &ell;&#770;)</button>
+              <button type="button" data-view="centroids">Centroids Only</button>
+            </div>
             <button type="button" class="pill-btn" id="color-play-btn">&#9654; Animate Depth</button>
           </div>
         </div>

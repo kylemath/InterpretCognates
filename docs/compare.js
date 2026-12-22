@@ -11,6 +11,7 @@ const STATE = {
   catNorm: "raw",      // "raw" | "z"
   phyloView: "mds",    // "mds" | "dendro"
   colexNorm: "delta",  // "delta" | "raw"
+  colorView: "raw",    // "raw" | "centered" | "centroids"
   colorDepthPct: 100,
   colorTimer: null,
   cache: new Map(),    // key: `${slug}|${path}` -> parsed JSON
@@ -1098,49 +1099,89 @@ async function renderColorLayersSync() {
     if (!layerData) return;
 
     const bk = layerData.berlin_kay_stats || {};
-    const statEl = document.getElementById(`color-stat-${i}`);
-    if (statEl) {
-      statEl.textContent = `L${bestL}/${cl.num_layers - 1} · B&K |ρ|=${fmtNum(bk.spearman_rho_canonical, 2)}`;
-    }
-
     const cents = layerData.centroids || [];
     const perLang = layerData.per_language || [];
 
-    const traces = [
-      {
+    // Compute per-language centering in 3D space (e_{c,l} - l_hat) so users can peel off language shifts live
+    const byLang = {};
+    perLang.forEach((p) => {
+      const b = (byLang[p.l] = byLang[p.l] || { sx: 0, sy: 0, sz: 0, n: 0 });
+      b.sx += p.x; b.sy += p.y; b.sz += p.z; b.n += 1;
+    });
+    const perLangCentered = perLang.map((p) => {
+      const b = byLang[p.l];
+      return { ...p, x: p.x - b.sx / b.n, y: p.y - b.sy / b.n, z: p.z - b.sz / b.n };
+    });
+
+    // Live Cluster SNR (prefer precomputed exact SNR, fallback to client calculation)
+    const snrVal = STATE.colorView === "centered"
+      ? layerData.cluster_snr_centered
+      : layerData.cluster_snr_raw;
+    const snrTag = snrVal !== undefined && snrVal !== null ? ` · SNR=${fmtNum(snrVal, 2)}` : "";
+
+    const statEl = document.getElementById(`color-stat-${i}`);
+    if (statEl) {
+      statEl.textContent = `L${bestL}/${cl.num_layers - 1} · B&K |ρ|=${fmtNum(bk.spearman_rho_canonical, 2)}${snrTag}`;
+    }
+
+    const traces = [];
+    if (STATE.colorView !== "centroids") {
+      const cloud = STATE.colorView === "centered" ? perLangCentered : perLang;
+      traces.push({
         type: "scatter3d",
         mode: "markers",
         name: "Languages",
-        x: perLang.map((p) => p.x),
-        y: perLang.map((p) => p.y),
-        z: perLang.map((p) => p.z),
-        text: perLang.map((p) => `${p.c} (${p.l})`),
+        x: cloud.map((p) => p.x),
+        y: cloud.map((p) => p.y),
+        z: cloud.map((p) => p.z),
+        text: cloud.map((p) => `${p.c} (${p.l})`),
         hoverinfo: "text",
         marker: {
-          size: 2.5,
-          color: perLang.map((p) => COLOR_HEX[p.c] || "#64748b"),
-          opacity: 0.35,
+          size: 2.6,
+          color: cloud.map((p) => COLOR_HEX[p.c] || "#64748b"),
+          opacity: STATE.colorView === "centered" ? 0.48 : 0.35,
         },
         showlegend: false,
+      });
+    }
+
+    // In Centroids Only mode, connect the chromatic hue ring (red->orange->yellow->green->blue->purple->pink->red)
+    if (STATE.colorView === "centroids") {
+      const byName = Object.fromEntries(cents.map((c) => [c.label, c]));
+      const hueRing = ["red", "orange", "yellow", "green", "blue", "purple", "pink", "red"]
+        .map((k) => byName[k])
+        .filter(Boolean);
+      if (hueRing.length >= 4) {
+        traces.push({
+          type: "scatter3d",
+          mode: "lines",
+          x: hueRing.map((c) => c.x),
+          y: hueRing.map((c) => c.y),
+          z: hueRing.map((c) => c.z),
+          line: { color: "#cbd5e1", width: 2.5, dash: "dot" },
+          hoverinfo: "none",
+          showlegend: false,
+        });
+      }
+    }
+
+    traces.push({
+      type: "scatter3d",
+      mode: "markers+text",
+      name: "Centroids",
+      x: cents.map((c) => c.x),
+      y: cents.map((c) => c.y),
+      z: cents.map((c) => c.z),
+      text: cents.map((c) => c.label),
+      textposition: "top center",
+      textfont: { size: STATE.colorView === "centroids" ? 12 : 10.5, color: "#1d1d1f" },
+      marker: {
+        size: STATE.colorView === "centroids" ? 11 : 8.5,
+        color: cents.map((c) => COLOR_HEX[c.label] || "#64748b"),
+        line: { color: "#1d1d1f", width: 1.5 },
       },
-      {
-        type: "scatter3d",
-        mode: "markers+text",
-        name: "Centroids",
-        x: cents.map((c) => c.x),
-        y: cents.map((c) => c.y),
-        z: cents.map((c) => c.z),
-        text: cents.map((c) => c.label),
-        textposition: "top center",
-        textfont: { size: 11, color: "#1d1d1f" },
-        marker: {
-          size: 9,
-          color: cents.map((c) => COLOR_HEX[c.label] || "#64748b"),
-          line: { color: "#1d1d1f", width: 1.5 },
-        },
-        showlegend: false,
-      },
-    ];
+      showlegend: false,
+    });
 
     Plotly.react(
       `plot-color-${i}`,
@@ -1312,6 +1353,14 @@ function wireControls() {
       STATE.colexNorm = btn.dataset.norm;
       document.querySelectorAll("#colex-norm-toggle button").forEach((b) => b.classList.toggle("active", b === btn));
       renderStudy5();
+    });
+  });
+
+  document.querySelectorAll("#color-view-toggle button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      STATE.colorView = btn.dataset.view;
+      document.querySelectorAll("#color-view-toggle button").forEach((b) => b.classList.toggle("active", b === btn));
+      renderColorLayersSync();
     });
   });
 

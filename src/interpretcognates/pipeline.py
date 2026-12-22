@@ -370,12 +370,16 @@ def _compute_color_layers_json(
     batch_size: int,
     ref_layer: Optional[int] = None,
 ) -> Dict[str, Any]:
-    """Extract Berlin & Kay color circle across sampled layers.
+    """Extract Berlin & Kay color circle across sampled layers using intrinsic per-layer 3D PCA.
 
-    Fits shared 3D visualization axes on `ref_layer` (defaults to peak conceptual layer)
-    for smooth animation, while computing each layer's Berlin & Kay PC1 statistics on that
-    layer's own intrinsic PC1 so causal LLMs are not distorted by collapsed final layers.
+    Each sampled layer uses its own intrinsic 3D PCA fitted on its 11 color centroids (preventing
+    norm-scale or subspace-rotation crushing across distant causal LLM blocks), with consistent
+    axis sign alignment across layers (PC1 oriented along Berlin & Kay evolutionary stage, PC2/PC3
+    sign-aligned to the anchor layer) and live raw vs. language-centered 3D cluster SNR.
     """
+    from .corpora import BERLIN_KAY_STAGES
+    from .geometry import _bk_stats_for_centroids
+
     words, langs, keys = _flatten_corpus(color_corpus)
     res = adapter.embed_words_batch_layers(
         words, langs, layers=sample_layers, context_template=DEFAULT_CONTEXT_TEMPLATE, batch_size=batch_size
@@ -385,25 +389,59 @@ def _compute_color_layers_json(
     for i, (cname, _lc) in enumerate(keys):
         color_indices.setdefault(cname, []).append(i)
 
-    # Fit shared PCA on reference (peak conceptual) layer
     anchor_layer = ref_layer if (ref_layer is not None and ref_layer in vecs_by_layer) else sample_layers[-1]
-    ref_arr = vecs_by_layer[anchor_layer].astype(np.float64)
     c_labels = list(color_indices.keys())
-    c_vecs = np.array([ref_arr[idxs].mean(axis=0) for idxs in color_indices.values()], dtype=np.float64)
-    n_comp = min(3, c_vecs.shape[0], c_vecs.shape[1])
-    pca = PCA(n_components=n_comp).fit(c_vecs)
+    bk_vec = np.array([BERLIN_KAY_STAGES.get(c, 4.0) for c in c_labels], dtype=np.float64)
+
+    # Fit anchor layer PCA first to establish a consistent PC2/PC3 sign reference
+    ref_arr = vecs_by_layer[anchor_layer].astype(np.float64)
+    ref_c_vecs = np.array([ref_arr[idxs].mean(axis=0) for idxs in color_indices.values()], dtype=np.float64)
+    n_comp = min(3, ref_c_vecs.shape[0], ref_c_vecs.shape[1])
+    pca_ref = PCA(n_components=n_comp).fit(ref_c_vecs)
+    ref_proj = pca_ref.transform(ref_c_vecs)
+    if np.corrcoef(ref_proj[:, 0], bk_vec)[0, 1] < 0:
+        ref_proj[:, 0] *= -1.0
 
     color_mean_len = {
         cname: float(np.mean([len(w) for w in trans.values() if w]))
         for cname, trans in color_corpus.concepts.items()
     }
-    from .geometry import _bk_stats_for_centroids
 
     layers_out: Dict[str, Any] = {}
     for lidx in sample_layers:
         arr = vecs_by_layer[lidx].astype(np.float64)
         lc_vecs = np.array([arr[idxs].mean(axis=0) for idxs in color_indices.values()], dtype=np.float64)
-        p_cent = pca.transform(lc_vecs)
+        pca_l = PCA(n_components=n_comp).fit(lc_vecs)
+        p_cent = pca_l.transform(lc_vecs)
+        p_all = pca_l.transform(arr)
+
+        # Consistent sign orientation without distorting intrinsic PC1/PC2/PC3 axes
+        signs = np.ones(n_comp, dtype=np.float64)
+        if np.std(p_cent[:, 0]) > 1e-12 and np.corrcoef(p_cent[:, 0], bk_vec)[0, 1] < 0:
+            signs[0] = -1.0
+        for dim_i in range(1, n_comp):
+            if float(np.dot(p_cent[:, dim_i], ref_proj[:, dim_i])) < 0:
+                signs[dim_i] = -1.0
+        p_cent = p_cent * signs[None, :]
+        p_all = p_all * signs[None, :]
+
+        # Compute 3D cluster SNR (centroid RMS radius / mean within-color scatter), raw & lang-centered
+        c_rad = float(np.linalg.norm(p_cent - p_cent.mean(axis=0, keepdims=True), axis=1).mean())
+        lang_buckets: Dict[str, List[np.ndarray]] = {}
+        for i, (_cname, lc) in enumerate(keys):
+            lang_buckets.setdefault(lc, []).append(p_all[i])
+        lang_means = {lc: np.mean(vs, axis=0) for lc, vs in lang_buckets.items()}
+        p_all_cen = np.array([p_all[i] - lang_means[keys[i][1]] for i in range(len(keys))], dtype=np.float64)
+
+        w_raw_list, w_cen_list = [], []
+        for idxs in color_indices.values():
+            pts_r = p_all[idxs]
+            pts_c = p_all_cen[idxs]
+            w_raw_list.append(float(np.linalg.norm(pts_r - pts_r.mean(axis=0, keepdims=True), axis=1).mean()))
+            w_cen_list.append(float(np.linalg.norm(pts_c - pts_c.mean(axis=0, keepdims=True), axis=1).mean()))
+        snr_raw = c_rad / max(float(np.mean(w_raw_list)), 1e-8)
+        snr_cen = c_rad / max(float(np.mean(w_cen_list)), 1e-8)
+
         centroids = [
             {
                 "label": c_labels[ci],
@@ -413,11 +451,6 @@ def _compute_color_layers_json(
             }
             for ci in range(len(c_labels))
         ]
-        # Intrinsic per-layer PCA for unbiased per-layer Berlin & Kay stage correlation
-        p_own = PCA(n_components=n_comp).fit_transform(lc_vecs)
-        own_centroids = [{"label": c_labels[ci], "x": float(p_own[ci, 0])} for ci in range(len(c_labels))]
-
-        p_all = pca.transform(arr)
         per_lang = [
             {
                 "c": cname,
@@ -432,9 +465,12 @@ def _compute_color_layers_json(
         layers_out[str(lidx)] = {
             "layer": int(lidx),
             "depth": round(float(lidx / max(adapter.num_layers - 1, 1)), 4),
+            "explained_variance": [round(float(v), 4) for v in pca_l.explained_variance_ratio_],
+            "cluster_snr_raw": round(float(snr_raw), 3),
+            "cluster_snr_centered": round(float(snr_cen), 3),
             "centroids": centroids,
             "per_language": per_lang,
-            "berlin_kay_stats": _bk_stats_for_centroids(own_centroids, color_mean_len),
+            "berlin_kay_stats": _bk_stats_for_centroids(centroids, color_mean_len),
         }
 
     return {
@@ -442,8 +478,9 @@ def _compute_color_layers_json(
         "num_languages": len(set(lc for _, lc in keys)),
         "num_layers": int(adapter.num_layers),
         "anchor_layer": int(anchor_layer),
+        "pca_mode": "intrinsic_sign_aligned",
         "sampled_layers": [int(l) for l in sample_layers],
-        "pca_explained_variance": [round(float(v), 5) for v in pca.explained_variance_ratio_],
+        "pca_explained_variance": [round(float(v), 5) for v in pca_ref.explained_variance_ratio_],
         "layers": layers_out,
     }
 
